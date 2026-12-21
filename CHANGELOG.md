@@ -7,6 +7,25 @@ breaking changes; they are always listed under **Changed**.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-21
+
+Security update. All users of 0.1.0 should update: replace the binary and restart the daemon.
+
+### Security
+
+- Release binaries are now built with **Go 1.26.12** (0.1.0 used 1.26.1). This fixes five `net/http`
+  issues in the standard library reachable from amnesia's environment proxy and HTTP clients:
+  [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052),
+  [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051),
+  [GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049),
+  [GO-2026-7037](https://pkg.go.dev/vuln/GO-2026-7037) and
+  [GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859). They allow excessive CPU or memory use or a
+  crash; the daemon only listens on loopback, which limits who can reach it.
+- `golang.org/x/text` updated to 0.45.0
+  ([GO-2026-6629](https://pkg.go.dev/vuln/GO-2026-6629),
+  [GO-2026-5970](https://pkg.go.dev/vuln/GO-2026-5970)).
+- CI now runs `govulncheck` on every push, and releases always use the latest Go 1.26 patch.
+
 ## [0.1.0] - 2026-12-21
 
 First public release (alpha). Linux (x86_64, arm64) with systemd, and Windows 10/11 with WSL2.
@@ -43,5 +62,6 @@ First public release (alpha). Linux (x86_64, arm64) with systemd, and Windows 10
 - Windows + WSL2 builds and passes CI but has not yet been verified on a real machine.
 - macOS is not supported yet.
 
-[Unreleased]: https://github.com/antoniojosev/amnesia/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/antoniojosev/amnesia/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/antoniojosev/amnesia/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/antoniojosev/amnesia/releases/tag/v0.1.0
