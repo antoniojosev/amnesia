@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "tipo": { "type": "string", "enum": ["feature", "fix", "chore", "refactor", "docs", "test"] },
+    "slug": { "type": "string" }
+  },
+  "required": ["tipo", "slug"],
+  "additionalProperties": false
+}

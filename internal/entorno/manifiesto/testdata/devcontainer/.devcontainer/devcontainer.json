@@ -1,0 +1,9 @@
+// Configuración de ejemplo: devcontainer.json admite comentarios y comas finales.
+{
+  "name": "Mi app",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:20",
+  /* puertos que el editor reenvía */
+  "forwardPorts": [3000, "db:5432", "localhost:9229",],
+  "postCreateCommand": "npm install",
+  "customizations": { "vscode": { "extensions": ["dbaeumer.vscode-eslint"] } },
+}

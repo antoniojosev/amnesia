@@ -1,0 +1,57 @@
+# Pruebas de cada push y pull request: Go (vet, test, formato) y la interfaz (tipos, build, e2e con
+# Chromium). La interfaz va primero porque el binario la embebe (web/dist).
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  go:
+    name: Go
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Interfaz (tipos y build)
+        working-directory: web
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Formato
+        run: |
+          sin_formato="$(gofmt -l $(git ls-files '*.go'))"
+          if [ -n "$sin_formato" ]; then echo "$sin_formato"; exit 1; fi
+      - run: go vet ./...
+      - run: go test ./...
+
+  e2e:
+    name: Interfaz e2e
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Pruebas e2e (Chromium del runner)
+        working-directory: web
+        env:
+          AMNESIA_CHROMIUM: /usr/bin/google-chrome
+        run: |
+          npm ci --no-audit --no-fund
+          npm run test:e2e -- --test-concurrency=1

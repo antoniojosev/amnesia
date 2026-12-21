@@ -1,0 +1,104 @@
+/* Auditoría UI v2 · área terminal-general: reglas nuevas o que sustituyen a las de componentes.css. Solo tokens. */
+
+/* ---- Ventana de la Terminal general (T02) ---- */
+.tg-ventana {
+  z-index: var(--z-dock); display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; min-height: 0;
+  background: var(--fondo-dock); overflow: hidden;
+}
+.tg-ventana--abierta { border: 1px solid var(--borde-fuerte); border-radius: var(--r-panel); box-shadow: var(--sombra-hoja); }
+.tg-ventana--maximizada { border-left: 1px solid var(--separador); }
+.tg-ventana--acoplada { border-top: 1px solid var(--separador); box-shadow: var(--sombra-dock); overflow: visible; }
+
+.tg-barra {
+  height: 34px; flex: none; box-sizing: border-box; display: flex; align-items: stretch; gap: var(--e-2);
+  padding: var(--e-4) var(--e-8) 0 var(--e-12); background: var(--fondo-lista); border-bottom: 1px solid var(--fondo-control);
+  user-select: none; min-width: 0;
+}
+.tg-barra--movible { cursor: grab; }
+.tg-titulo {
+  display: flex; align-items: center; gap: var(--e-8); padding: 0 var(--e-12) var(--e-4) 0; white-space: nowrap;
+  font: var(--t-meta); text-transform: uppercase; letter-spacing: .04em; color: var(--texto-meta);
+}
+.tg-titulo__glifo { font: var(--m-meta); font-weight: 600; color: var(--texto-2); }
+.tg-pestanas { display: flex; align-items: stretch; gap: var(--e-2); min-width: 0; overflow-x: auto; scrollbar-width: none; cursor: default; }
+.tg-nueva { display: flex; align-items: center; gap: var(--e-2); margin-bottom: var(--e-4); }
+.tg-boton-texto, .tg-boton-icono {
+  height: 24px; min-width: 24px; padding: 0 var(--e-6); border: none; border-radius: var(--r-fila); background: transparent;
+  color: var(--texto-meta); font: var(--t-base); font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.tg-boton-texto:hover, .tg-boton-icono:hover, .tg-boton-icono--on { background: var(--fondo-control); color: var(--texto); }
+.tg-error { display: flex; align-items: center; font: var(--t-2); color: var(--error-texto); white-space: nowrap; margin-bottom: var(--e-4); }
+.tg-hueco { flex: 1; min-width: var(--e-8); }
+.tg-todas {
+  display: flex; align-items: center; gap: var(--e-6); height: 24px; padding: 0 var(--e-8); margin: auto 0 var(--e-4);
+  border: none; border-radius: var(--r-fila); background: var(--fondo-control); color: var(--texto-2); font: var(--t-2); cursor: pointer; white-space: nowrap;
+}
+.tg-todas:hover, .tg-todas--on { background: var(--fondo-hover); }
+.tg-todas__n { font: var(--m-meta); color: var(--texto-meta); }
+.tg-todas__n--atencion { color: var(--atencion-texto); }
+.tg-controles { display: flex; align-items: center; gap: var(--e-2); margin: 0 0 var(--e-4) var(--e-8); color: var(--texto-2); }
+.tg-controles .b-boton { color: var(--texto-2); }
+.tg-controles .b-boton:hover { color: var(--texto); }
+
+.tg-vacio {
+  flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  font: var(--t-2); color: var(--texto-meta);
+}
+
+.tg-esquina {
+  position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; z-index: 2;
+  background: linear-gradient(135deg, transparent 50%, var(--borde-fuerte) 50%, var(--borde-fuerte) 60%, transparent 60%, transparent 72%, var(--borde-fuerte) 72%, var(--borde-fuerte) 82%, transparent 82%);
+}
+.tg-borde-alto { position: absolute; left: 0; right: 0; top: -4px; height: 8px; cursor: ns-resize; z-index: 2; }
+.tg-borde-alto--activo { background: var(--trabajando-fondo); }
+.tg-cubre { position: fixed; inset: 0; z-index: var(--z-permiso); }
+
+/* ---- Riel: icono `>_` con la línea de la Terminal general minimizada (T02 opción C) ---- */
+.rl-item {
+  position: relative; width: var(--ancho-riel); height: 44px; flex: none; display: flex; align-items: center; justify-content: center;
+  padding: 0; border: none; background: transparent; color: inherit; font: inherit; cursor: pointer;
+}
+.rl-item:focus-visible { outline: none; }
+.rl-item:focus-visible .rl-caja { outline: 2px solid var(--primario); outline-offset: 2px; }
+.rl-indicador {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 0;
+  border-radius: 0 var(--r-insignia) var(--r-insignia) 0; background: var(--texto); transition: height var(--d-hoja) var(--curva);
+}
+.rl-indicador--on { height: 32px; }
+/* Terminal general: corta y gris con pestañas vivas; ámbar si alguna pide algo; larga con la ventana abierta. */
+.rl-linea { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 3px; height: 12px; border-radius: 0 var(--r-insignia) var(--r-insignia) 0; background: var(--texto-meta); transition: height var(--d-hoja) var(--curva); }
+.rl-linea--atencion { background: var(--atencion); }
+.rl-linea--abierta { height: 32px; background: var(--texto); }
+.rl-linea--abierta.rl-linea--atencion { background: var(--atencion); }
+.rl-caja {
+  width: 40px; height: 40px; border-radius: var(--r-riel); display: flex; align-items: center; justify-content: center;
+  background: transparent; transition: border-radius var(--d-hoja) var(--curva);
+}
+.rl-caja--control { background: var(--fondo-control); }
+.rl-caja--on { border-radius: var(--r-riel-activo); background: var(--fondo-activo); }
+.rl-item:hover .rl-caja:not(.rl-caja--on) { background: var(--fondo-control); }
+.rl-insignia {
+  position: absolute; right: 5px; bottom: 0; min-width: 16px; height: 16px; padding: 0 var(--e-4); border-radius: var(--r-pildora);
+  background: var(--atencion); color: var(--sobre-atencion); font: var(--t-meta); display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--fondo-riel); box-sizing: content-box;
+}
+.rl-nuevo { width: 40px; height: 40px; flex: none; border-radius: var(--r-riel); background: var(--fondo-panel); border: 1px solid var(--fondo-control); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.rl-nuevo:hover { background: var(--fondo-control); }
+
+/* Vista previa al pasar el ratón por `>_` minimizada: una miniatura por pestaña. */
+.rl-previa {
+  position: fixed; z-index: var(--z-flotante); width: 300px; box-sizing: border-box; padding: var(--e-8);
+  background: var(--fondo-tarjeta); border: 1px solid var(--borde-fuerte); border-radius: var(--r-panel); box-shadow: var(--sombra-menu);
+  display: flex; flex-direction: column; gap: var(--e-6);
+}
+.rl-previa__cabecera { display: flex; align-items: center; gap: var(--e-8); padding: var(--e-2) var(--e-4); font: var(--t-meta); text-transform: uppercase; letter-spacing: .04em; color: var(--texto-meta); }
+.rl-previa__cabecera kbd { margin-left: auto; font: var(--m-meta); color: var(--texto-meta); text-transform: none; }
+.rl-previa__item {
+  display: flex; flex-direction: column; gap: var(--e-4); padding: var(--e-8) var(--e-12); border-radius: var(--r-fila);
+  border: 1px solid var(--borde); background: var(--fondo-dock); color: var(--texto-2); font: var(--t-2); text-align: left; cursor: pointer; width: 100%;
+}
+.rl-previa__item:hover, .rl-previa__item:focus-visible { border-color: var(--borde-fuerte); background: var(--fondo-hondo); }
+.rl-previa__item--atencion { border-color: var(--atencion-borde); }
+.rl-previa__nombre { display: flex; align-items: center; gap: var(--e-6); font: var(--m-base); color: var(--texto); }
+.rl-previa__estado { font: var(--m-meta); color: var(--texto-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rl-previa__item--atencion .rl-previa__estado { color: var(--atencion-texto); }

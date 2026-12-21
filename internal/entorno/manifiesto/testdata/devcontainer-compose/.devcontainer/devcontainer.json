@@ -1,0 +1,8 @@
+{
+  "name": "Con compose",
+  "dockerComposeFile": ["../docker-compose.yml", "docker-compose.extra.yml"],
+  "service": "app",
+  "runServices": ["app", "db"],
+  "forwardPorts": [8080],
+  "postCreateCommand": { "deps": "composer install", "front": ["npm", "ci"] }
+}

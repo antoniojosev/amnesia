@@ -1,0 +1,13 @@
+{"data":{"viewer":{"login":"luis"},
+ "repository":{"viewerPermission":"WRITE","squashMergeAllowed":true,"mergeCommitAllowed":false,"rebaseMergeAllowed":true,
+  "pullRequest":{"viewerCanUpdate":true,
+   "closingIssuesReferences":{"nodes":[{"number":7,"title":"Teléfonos inválidos","url":"https://github.com/acme/api/issues/7"}]},
+   "commits":{"nodes":[
+     {"commit":{"oid":"aaa111","statusCheckRollup":{"state":"SUCCESS"}}},
+     {"commit":{"oid":"bbb222","statusCheckRollup":{"state":"FAILURE"}}}]},
+   "reviewThreads":{"nodes":[
+     {"id":"PRRT_abc","path":"api/telefono.go","line":12,"originalLine":10,"isResolved":false,"isOutdated":false,
+      "comments":{"nodes":[{"id":"PRRC_1","author":{"login":"luis"},"createdAt":"2026-10-31T12:01:00Z","body":"esto no valida +58"},
+                           {"id":"PRRC_2","author":{"login":"ana"},"createdAt":"2026-10-31T12:30:00Z","body":"arreglado"}]}},
+     {"id":"PRRT_def","path":"api/viejo.go","line":null,"originalLine":4,"isResolved":true,"isOutdated":true,
+      "comments":{"nodes":[]}}]}}}}}

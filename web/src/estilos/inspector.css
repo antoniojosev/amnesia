@@ -1,0 +1,73 @@
+/* Auditoría UI v2 · área inspector: reglas nuevas o que sustituyen a las de componentes.css. Solo tokens. */
+
+/* Raíz del panel: ancho del token, cuerpo a 13 (S02). <1280 lo estrecha el marco (H38). */
+.i-raiz {
+  width: var(--ancho-inspector); box-sizing: border-box; flex: none; display: flex; flex-direction: column;
+  background: var(--fondo-panel); border-left: 1px solid var(--separador); min-height: 0; overflow: auto; font: var(--t-base);
+}
+
+/* Escala S02: mono a 12, avatar con letra de 11. */
+.i-mono { font-size: 12px; }
+.i-avatar { width: 16px; height: 16px; font: 600 11px/16px var(--sans); }
+
+/* Vacíos (H34 · anexo E): inline en sans meta, minúscula, sin punto; de bloque, frase con punto. */
+.i-vacio { font: var(--t-2); color: var(--texto-meta); }
+.i-vacio-bloque { font: var(--t-2); color: var(--texto-meta); line-height: 1.5; }
+
+/* Cabecera con selección en el tablero (H36): Abrir y Trabajar junto a la píldora. */
+.i-cabecera__acciones { display: flex; gap: 4px; min-width: 0; align-items: center; flex: none; }
+
+/* Sesión */
+.i-sesion { display: flex; gap: 8px; align-items: baseline; color: var(--texto); }
+.i-sesion--vacia { color: var(--texto-meta); }
+.i-sesion--atencion { color: var(--atencion-texto); }
+.i-sesion__glifo { font: var(--m-meta); }
+
+/* Enlace de acción como botón de verdad (S06). */
+button.i-enlace-accion { border: 0; background: transparent; font: 500 12px/24px var(--sans); height: 24px; }
+button.i-enlace-accion:disabled { color: var(--texto-meta); cursor: progress; }
+button.i-enlace-accion:focus-visible, .i-chip:focus-visible { outline: 2px solid var(--primario); outline-offset: 1px; }
+.i-enlace-accion--fila { margin: 0; align-self: center; flex: none; }
+
+/* Propiedades como filas estilo Linear (R10 opción 3): icono · nombre · valor clicable. */
+.i-filas { display: flex; flex-direction: column; gap: 2px; }
+.i-fila { min-height: 28px; display: grid; grid-template-columns: 16px 88px minmax(0, 1fr); gap: 8px; align-items: center; }
+.i-fila__icono { font: var(--m-meta); color: var(--texto-meta); text-align: center; }
+.i-fila__nombre { font: var(--t-2); color: var(--texto-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.i-fila__valor { display: flex; align-items: center; gap: 4px; min-width: 0; flex-wrap: wrap; }
+.i-fila__valor > .i-vacio { padding: 0 8px; }
+.i-chip {
+  height: 24px; max-width: 100%; box-sizing: border-box; padding: 0 8px; border: 0; border-radius: var(--r-fila); background: transparent;
+  color: var(--texto-control); font: var(--t-2); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+button.i-chip { cursor: pointer; }
+button.i-chip:hover { background: var(--fondo-control); color: var(--texto); }
+.i-chip--vacio { color: var(--texto-meta); }
+.i-chip--on { background: var(--fondo-control); }
+.i-chip__meta { color: var(--texto-meta); overflow: hidden; text-overflow: ellipsis; }
+.i-chip .i-mono { overflow: visible; }
+
+/* Spec del Inspector (H04): cabecera con su acción; plegada a una línea con la Spec visible. */
+.i-spec__cuenta { font: var(--m-meta); color: var(--texto-meta); overflow: visible; }
+.i-spec__cuenta--ok { color: var(--ok-texto); }
+.i-spec--plegada { gap: 0; }
+.i-casillas .md-code { font: var(--m-meta); }
+.i-casillas s { color: var(--texto-meta); }
+
+/* T01 (decidido: opción C): nombre completo de la tarjeta o del hilo arriba del Inspector. */
+.i-titulo-prueba { display: flex; flex-direction: column; gap: 4px; }
+.i-titulo-prueba__nombre { font: var(--t-base-fuerte); color: var(--texto); }
+.i-titulo-prueba__ruta { font: var(--m-meta); }
+
+/* Ruta de la cabecera con repo deducido (H07 · R12). */
+.tj-deducido {
+  height: 16px; padding: 0 4px; margin-left: 4px; border-radius: var(--r-insignia); background: var(--fondo-control);
+  color: var(--texto-meta); font: var(--t-meta); display: inline-flex; align-items: center; cursor: help;
+}
+
+/* Hilo: aviso de sesión que corre fuera de esta terminal (H08). */
+.i-fuera { color: var(--texto-meta); }
+
+/* T01: el título truncado de la cabecera se oculta si no cabe (no deja una sola letra). */
+.tj-cabecera__titulo { container-type: inline-size; }
+@container (max-width: 220px) { .tj-cabecera__nombre { display: none; } }

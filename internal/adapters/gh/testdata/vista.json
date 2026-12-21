@@ -1,0 +1,54 @@
+{
+  "number": 12,
+  "url": "https://github.com/acme/api/pull/12",
+  "title": "Validar teléfono",
+  "body": "Cuerpo **markdown**\n\nRefs NUB-090",
+  "state": "OPEN",
+  "isDraft": false,
+  "author": {"login": "ana", "name": "Ana", "is_bot": false},
+  "headRefName": "fix/nub-090",
+  "baseRefName": "main",
+  "createdAt": "2026-10-30T08:00:00Z",
+  "updatedAt": "2026-11-01T10:00:00Z",
+  "mergedAt": null,
+  "closedAt": null,
+  "mergeable": "MERGEABLE",
+  "mergeStateStatus": "BEHIND",
+  "reviewDecision": "CHANGES_REQUESTED",
+  "additions": 40,
+  "deletions": 7,
+  "changedFiles": 2,
+  "files": [
+    {"path": "api/telefono.go", "additions": 30, "deletions": 5},
+    {"path": "api/telefono_test.go", "additions": 10, "deletions": 2}
+  ],
+  "commits": [
+    {"oid": "aaa111", "messageHeadline": "valida prefijo", "committedDate": "2026-10-30T09:00:00Z", "authoredDate": "2026-10-30T08:59:00Z",
+     "authors": [{"login": "ana", "name": "Ana", "email": "ana@example.com"}]},
+    {"oid": "bbb222", "messageHeadline": "tests", "committedDate": "2026-10-31T09:00:00Z", "authoredDate": "2026-10-31T09:00:00Z",
+     "authors": [{"login": "", "name": "Bot Sin Login", "email": "bot@example.com"}]}
+  ],
+  "statusCheckRollup": [
+    {"__typename":"CheckRun","name":"test","workflowName":"CI","status":"COMPLETED","conclusion":"FAILURE","startedAt":"2026-11-01T09:00:00Z","completedAt":"2026-11-01T09:05:00Z","detailsUrl":"https://github.com/acme/api/actions/runs/111/job/222"},
+    {"__typename":"CheckRun","name":"lint","workflowName":"CI","status":"COMPLETED","conclusion":"SKIPPED","startedAt":"2026-11-01T09:00:00Z","completedAt":"2026-11-01T09:01:00Z","detailsUrl":"https://github.com/acme/api/actions/runs/111/job/223"},
+    {"__typename":"CheckRun","name":"deploy","workflowName":"CD","status":"COMPLETED","conclusion":"CANCELLED","detailsUrl":"https://github.com/acme/api/actions/runs/115/job/300"},
+    {"__typename":"StatusContext","context":"ci/legacy","state":"PENDING","targetUrl":"https://ci.example/1"}
+  ],
+  "reviews": [
+    {"author": {"login": "luis"}, "state": "CHANGES_REQUESTED", "submittedAt": "2026-10-31T12:00:00Z", "body": "falta el caso +58"},
+    {"author": {"login": "eva"}, "state": "PENDING", "submittedAt": "0001-01-01T00:00:00Z", "body": ""},
+    {"author": {"login": "eva"}, "state": "COMMENTED", "submittedAt": "2026-10-31T13:00:00Z", "body": "ok"},
+    {"author": {"login": "mia"}, "state": "DISMISSED", "submittedAt": "2026-10-31T14:00:00Z", "body": ""}
+  ],
+  "reviewRequests": [
+    {"__typename": "User", "login": "luis"},
+    {"__typename": "Team", "name": "Backend", "slug": "backend"}
+  ],
+  "comments": [
+    {"id": "IC_1", "author": {"login": "luis"}, "createdAt": "2026-10-31T10:00:00Z", "body": "¿y el +1?", "url": "https://github.com/acme/api/pull/12#issuecomment-1"}
+  ],
+  "labels": [{"id": "L1", "name": "bug", "description": "", "color": "d73a4a"}],
+  "assignees": [{"id": "U1", "login": "ana", "name": "Ana"}],
+  "milestone": {"number": 3, "title": "v1.2", "description": "", "dueOn": null},
+  "autoMergeRequest": {"enabledAt": "2026-11-01T00:00:00Z", "mergeMethod": "SQUASH"}
+}

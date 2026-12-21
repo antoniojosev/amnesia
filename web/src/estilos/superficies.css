@@ -1,0 +1,43 @@
+/* Auditoría UI v2 · área superficies: reglas nuevas o que sustituyen a las de componentes.css. Solo tokens. */
+
+/* Git · pie (H25): Pull y Push iguales, a partes iguales. */
+.g-pie__btn { flex: 1; }
+
+/* PR · lista (H05): el repo como cabecera de grupo solo con más de uno. */
+.pr-lista__grupo { height: 24px; display: flex; align-items: center; padding: 0 var(--e-8); margin-top: var(--e-8); font: var(--m-meta); color: var(--texto-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pr-lista__vacio, .pr-vacio { font-size: 12px; }
+
+/* PR · costado (H06): las secciones vacías se funden en una línea. */
+.pr-costado, .pr-costado .i-sub, .pr-costado > .i-prop > span:not(.i-etq) { font-size: 12px; }
+.pr-costado__vacias { font-size: 12px; color: var(--texto-meta); line-height: 1.45; }
+
+/* PR · sin rama propia o sin remoto (H10): solo el vacío explicado con su acción. */
+.pr-sin { flex: 1; min-height: 0; margin: 0 var(--e-12) var(--e-12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-12);
+  padding: var(--e-24); text-align: center; background: var(--fondo-hondo); border: 1px solid var(--borde); border-radius: var(--r-panel); }
+.pr-sin__texto { margin: 0; max-width: 460px; font: var(--t-base); color: var(--texto-meta); }
+
+/* Spec (H26): en lectura, el Markdown ocupa el sitio del campo; clic para editar. Cuerpo a 13 px (S02). */
+.s-casilla-texto { font-size: 13px; }
+.s-leer { display: block; cursor: text; min-height: 28px; }
+.s-leer .md > :first-child { margin-top: 0; }
+.s-leer .md > :last-child { margin-bottom: 0; }
+span.s-casilla-texto.s-leer { display: block; flex: 1; min-width: 0; line-height: 28px; }
+
+/* Bitácora (H42): fecha · autor · tipo · texto; filtros con los mismos tipos. */
+.bt-filtros { display: flex; gap: var(--e-2); background: var(--fondo-control); border-radius: var(--r-fila); padding: var(--e-2); }
+.bt-filtro { height: 24px; padding: 0 var(--e-8); border: none; border-radius: var(--r-insignia); background: transparent; color: var(--texto-2); font: var(--t-2); cursor: pointer; white-space: nowrap; }
+.bt-filtro:hover { color: var(--texto); }
+.bt-filtro[aria-selected="true"] { background: var(--fondo-activo); color: var(--texto); }
+.bt-filtro:focus-visible { outline: 2px solid var(--primario); outline-offset: 1px; }
+.bt-fila { display: grid; grid-template-columns: 52px 64px 80px minmax(0, 1fr); gap: var(--e-12); align-items: baseline; padding: var(--e-8) 0; border-bottom: 1px solid var(--borde); font: var(--t-base); }
+.bt-fecha { font: var(--m-meta); color: var(--texto-meta); white-space: nowrap; }
+.bt-autor { display: flex; align-items: center; min-width: 0; align-self: center; }
+.bt-autor__texto { font: var(--m-meta); color: var(--texto-meta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-autor__texto--agente { color: var(--trabajando-texto); }
+.bt-avatar { width: 20px; height: 20px; border-radius: var(--r-pildora); display: inline-flex; align-items: center; justify-content: center; background: var(--otro-fondo); color: var(--otro-texto); font: 600 11px/1 var(--sans); }
+.bt-veces { margin-left: var(--e-8); font: var(--m-meta); color: var(--texto-meta); }
+
+/* Vacío de superficie (comun.tsx · Vacio): una sola variante, meta a 13 px. */
+.vacio-sup { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--e-4);
+  padding: var(--e-20); text-align: center; color: var(--texto-meta); font: var(--t-base); }
+.vacio-sup__accion { margin-top: var(--e-8); }

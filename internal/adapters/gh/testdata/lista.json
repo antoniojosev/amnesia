@@ -1,0 +1,24 @@
+[
+  {"number":12,"url":"https://github.com/acme/api/pull/12","title":"Validar teléfono","state":"OPEN","isDraft":false,
+   "headRefName":"fix/nub-090","baseRefName":"main","updatedAt":"2026-11-01T10:00:00Z","mergedAt":null,
+   "reviewDecision":"APPROVED",
+   "statusCheckRollup":[
+     {"__typename":"CheckRun","name":"test","workflowName":"CI","status":"COMPLETED","conclusion":"SUCCESS","startedAt":"2026-11-01T09:00:00Z","completedAt":"2026-11-01T09:05:00Z","detailsUrl":"https://github.com/acme/api/actions/runs/111/job/222"},
+     {"__typename":"CheckRun","name":"lint","workflowName":"CI","status":"IN_PROGRESS","conclusion":"","startedAt":"2026-11-01T09:00:00Z","completedAt":"0001-01-01T00:00:00Z","detailsUrl":"https://github.com/acme/api/actions/runs/111/job/223"},
+     {"__typename":"StatusContext","context":"ci/legacy","state":"SUCCESS","startedAt":"2026-11-01T09:00:00Z","targetUrl":"https://ci.example/1"}
+   ]},
+  {"number":13,"url":"https://github.com/acme/api/pull/13","title":"Borrador","state":"OPEN","isDraft":true,
+   "headRefName":"fix/nub-090","baseRefName":"qa","updatedAt":"2026-11-01T11:00:00Z","mergedAt":null,
+   "reviewDecision":"REVIEW_REQUIRED",
+   "statusCheckRollup":[
+     {"__typename":"CheckRun","name":"test","workflowName":"CI","status":"COMPLETED","conclusion":"FAILURE","detailsUrl":"https://github.com/acme/api/actions/runs/112/job/230"},
+     {"__typename":"CheckRun","name":"e2e","workflowName":"CI","status":"QUEUED","conclusion":"","detailsUrl":"https://github.com/acme/api/actions/runs/112/job/231"}
+   ]},
+  {"number":10,"url":"https://github.com/acme/api/pull/10","title":"Viejo","state":"MERGED","isDraft":false,
+   "headRefName":"fix/nub-090","baseRefName":"qa","updatedAt":"2026-10-21T21:09:32Z","mergedAt":"2026-10-21T21:09:32Z",
+   "reviewDecision":"CHANGES_REQUESTED","statusCheckRollup":[]},
+  {"number":9,"url":"https://github.com/acme/api/pull/9","title":"Cerrado","state":"CLOSED","isDraft":false,
+   "headRefName":"fix/nub-090","baseRefName":"main","updatedAt":"2026-10-20T00:00:00Z","mergedAt":null,
+   "reviewDecision":"","statusCheckRollup":null},
+  {"number":0}
+]

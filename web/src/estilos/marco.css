@@ -1,0 +1,81 @@
+/* Auditoría UI v2 · área marco: reglas nuevas o que sustituyen a las de componentes.css. Solo tokens. */
+
+/* R05 · insignia única del workspace */
+.b-badge-ws {
+  height: 16px; padding: 0 var(--e-4); border-radius: var(--r-insignia); font: 600 11px/1 var(--mono);
+  display: inline-flex; align-items: center; flex: none; white-space: nowrap;
+}
+
+/* R02 · Barra: wordmark + contexto · buscador centrado · Bandeja + paneles */
+.m-barra {
+  height: var(--alto-barra); flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center; gap: var(--e-12); padding: 0 var(--e-12) 0 var(--e-16);
+  background: var(--fondo-panel); border-bottom: 1px solid var(--separador);
+}
+.m-barra__izq { display: flex; align-items: center; gap: var(--e-8); min-width: 0; }
+.m-barra__marca {
+  height: 28px; padding: 0 var(--e-6); margin-left: calc(-1 * var(--e-6)); border: none; border-radius: var(--r-control);
+  background: transparent; color: var(--texto); font: var(--t-base-fuerte); cursor: pointer; flex: none;
+}
+.m-barra__marca:hover { background: var(--fondo-control); }
+.m-barra__buscar {
+  width: 420px; max-width: 40vw; height: 28px; display: flex; align-items: center; justify-content: center; gap: var(--e-8);
+  padding: 0 var(--e-12); border: 1px solid transparent; border-radius: var(--r-control); background: var(--fondo-control);
+  color: var(--texto-meta); font: var(--t-2); cursor: text;
+}
+.m-barra__buscar:hover { border-color: var(--borde-fuerte); }
+.m-barra__buscar kbd { font: var(--m-meta); color: var(--texto-meta); margin-left: var(--e-8); }
+.m-barra__der { display: flex; align-items: center; justify-content: flex-end; gap: var(--e-4); }
+.m-icono {
+  position: relative; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+  border: none; padding: 0; border-radius: var(--r-control); background: transparent; color: var(--texto-2); cursor: pointer;
+}
+.m-icono:hover { background: var(--fondo-control); color: var(--texto); }
+.m-icono[aria-expanded="true"] { background: var(--fondo-activo); color: var(--texto); }
+.m-insignia {
+  position: absolute; top: -2px; right: -3px; min-width: 16px; height: 16px; padding: 0 var(--e-4); box-sizing: border-box;
+  border-radius: var(--r-pildora); font: 600 11px/1 var(--sans); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 2px var(--fondo-panel);
+}
+.m-insignia[data-insignia-bandeja="atencion"] { background: var(--atencion); color: var(--sobre-atencion); }
+.m-insignia[data-insignia-bandeja="primario"] { background: var(--primario); color: var(--sobre-primario); }
+
+/* R16 · Bandeja */
+.m-bandeja {
+  position: absolute; top: 34px; right: 0; width: var(--ancho-bandeja); max-height: calc(100vh - 80px);
+  background: var(--fondo-panel); border: 1px solid var(--borde-fuerte); border-radius: var(--r-hoja); box-shadow: var(--sombra-hoja);
+  display: flex; flex-direction: column; overflow: hidden; z-index: var(--z-bandeja); text-align: left;
+}
+.m-bandeja__cabecera { height: 44px; flex: none; padding: 0 var(--e-12) 0 var(--e-16); display: flex; align-items: center; gap: var(--e-8); border-bottom: 1px solid var(--borde); }
+.m-bandeja__titulo { font: var(--t-titulo); color: var(--texto); }
+.m-bandeja__cuerpo { flex: 1; overflow: auto; padding: var(--e-8) var(--e-8) var(--e-12); display: flex; flex-direction: column; gap: var(--e-12); }
+.m-bandeja__seccion { padding: var(--e-4) var(--e-6) var(--e-6); }
+.m-bandeja__vacio { padding: var(--e-24) var(--e-16); display: flex; flex-direction: column; align-items: center; gap: var(--e-4); text-align: center; }
+.m-bandeja__vacio-titulo { font: var(--t-base-fuerte); color: var(--texto); }
+.m-bandeja__vacio-titulo span { color: var(--ok); margin-right: var(--e-6); }
+.m-bandeja__vacio-texto { font: var(--t-2); color: var(--texto-meta); }
+.m-bandeja__pie { height: 32px; flex: none; padding: 0 var(--e-8) 0 var(--e-16); display: flex; align-items: center; gap: var(--e-12); border-top: 1px solid var(--borde); font: var(--m-meta); color: var(--texto-meta); }
+
+/* H15 + T03 opción 1 · repos de la Lateral: en reposo solo el contador; el «+» fijo en el desplegado y al pasar el ratón */
+.l-repo { gap: var(--e-6); height: 28px; }
+.l-repo__n { margin-left: auto; padding-right: var(--e-4); font: var(--m-meta); }
+.l-repo__accion { display: none; width: 20px; height: 20px; border: none; padding: 0; background: transparent; border-radius: var(--r-insignia); color: var(--texto-meta); }
+.l-repo__accion:hover { background: var(--fondo-hover); color: var(--texto); }
+.l-repo[data-abierto] .l-repo__accion, .l-repo:hover .l-repo__accion, .l-repo:focus-within .l-repo__accion { display: flex; }
+.l-repo__aviso { width: 6px; height: 6px; border-radius: var(--r-pildora); background: var(--atencion); flex: none; cursor: help; }
+.l-cabecera__nombre { font: var(--t-base-fuerte); color: var(--texto); white-space: nowrap; }
+.l-cabecera__host { font: var(--t-meta); color: var(--texto-meta); margin-left: var(--e-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.l-cabecera__punto { width: 6px; height: 6px; border-radius: var(--r-pildora); flex: none; }
+.l-ws {
+  height: 28px; display: flex; align-items: center; gap: var(--e-8); padding: 0 var(--e-8); margin-top: var(--e-8);
+  border-radius: var(--r-fila); font: var(--t-meta); color: var(--texto-meta); cursor: pointer;
+}
+.l-ws:hover { background: var(--fondo-control); }
+.l-ws__nombre { font-weight: 600; letter-spacing: .02em; }
+.l-fila--esperan { color: var(--atencion-texto); background: var(--atencion-fondo); }
+.l-fila--esperan[aria-current="page"] { background: var(--atencion-borde); }
+.l-fila__icono { display: flex; color: var(--texto-meta); }
+
+/* H20 · Inicio: contadores como enlaces, solo los distintos de cero */
+.m-contador { border: none; background: transparent; padding: 0 var(--e-4); height: 24px; border-radius: var(--r-fila); font: var(--t-base); cursor: pointer; }
+.m-contador:hover { background: var(--fondo-control); text-decoration: underline; text-underline-offset: 3px; }

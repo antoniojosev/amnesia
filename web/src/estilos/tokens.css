@@ -1,0 +1,83 @@
+/* Tokens del sistema visual v2.
+   Todo color, tamaño, radio, capa y duración de la interfaz sale de aquí: nada de valores sueltos.
+   Tema oscuro; los nombres están listos para un tema claro que aún no está diseñado. */
+:root {
+  /* Fondos */
+  --fondo-app: #161618;      /* centro */
+  --fondo-riel: #121214;     /* riel, fila de tabs */
+  --fondo-panel: #1f1f21;    /* barra, Lateral, inspector, hojas */
+  --fondo-tarjeta: #242427;  /* tarjeta del tablero, menús, popovers */
+  --fondo-control: #2a2a2d;  /* botón, chip, grupo */
+  --fondo-hover: #3a3a3d;    /* hover, selección */
+  --fondo-activo: #48484c;   /* segmento activo, pulsado */
+  --fondo-hondo: #0d0d0f;    /* terminal, editor, diff, arena */
+  --fondo-dock: #0a0a0b;     /* Terminal general */
+  --fondo-lista: #141416;    /* columna de lista de Archivos, Git y PR */
+  --velo: rgba(0, 0, 0, .45); /* detrás de hojas y paleta */
+
+  /* Bordes y texto */
+  --borde: #2a2a2d;          /* paneles, filas */
+  --borde-fuerte: #3a3a3d;   /* controles */
+  --separador: #000000;      /* barra ↔ centro, dock */
+  --texto: #f2f2f3;          /* títulos, cuerpo · 15.6:1 */
+  --texto-control: #e4e5e8;  /* etiquetas de control */
+  --texto-2: #c8c8cc;        /* secundario */
+  --texto-meta: #94949a;     /* meta · mínimo para texto (5.4:1 sobre panel, 4.7:1 sobre control) */
+  --texto-apagado: #6a6a6e;  /* solo deshabilitado, separadores, glifo «sin sesión» */
+
+  /* Semánticos: base · texto · fondo al 14 % */
+  --atencion: #e2a53f;           --atencion-texto: #f0c374;    --atencion-fondo: rgba(226, 165, 63, .14);
+  --trabajando: #6ea2e6;         --trabajando-texto: #9cc0ef;  --trabajando-fondo: rgba(110, 162, 230, .14);
+  --ok: #5cbd8b;                 --ok-texto: #8fd6b0;          --ok-fondo: rgba(92, 189, 139, .14);
+  --error: #e06464;              --error-texto: #f09a9a;       --error-fondo: rgba(224, 100, 100, .14);
+  --primario: #0a6fe0;           --primario-hover: #1a7ef0;    --enlace: #5ab0ff;            --primario-fondo: rgba(10, 111, 224, .14);
+  --primario-texto: #9cc9ff;     /* texto azul sobre fondo oscuro (blanco sobre --primario: 4.6:1) */
+  --otro: #a58df0;               --otro-texto: #c3b3f5;        --otro-fondo: rgba(165, 141, 240, .14);
+  /* Bordes semánticos al 35 % (avisos, franjas, insignias con contorno) */
+  --atencion-borde: rgba(226, 165, 63, .35); --ok-borde: rgba(92, 189, 139, .35); --error-borde: rgba(224, 100, 100, .35); --primario-borde: rgba(10, 111, 224, .35);
+  --sobre-primario: #ffffff;     /* texto sobre un relleno primario, ok o error */
+  --sobre-atencion: #121214;     /* texto sobre un relleno ámbar */
+
+  /* Workspaces (clave y línea del tab): «personal» tiene el suyo; los nuevos usan --ws-nuevo. */
+  --ws-personal: #8d929b; --ws-nuevo: #e2a53f;
+
+  /* Tipografía: Geist para la interfaz, JetBrains Mono para lo que viene de la máquina. */
+  --sans: 'Geist Sans', Geist, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  --t-hero: 600 32px/1.2 var(--sans);      /* solo el saludo de Inicio */
+  --t-vista: 600 20px/1.3 var(--sans);     /* título de una vista: Spec, PR, Permisos */
+  --t-titulo: 600 15px/1.3 var(--sans);
+  --t-base-fuerte: 600 13px/1.45 var(--sans);
+  --t-base: 400 13px/1.5 var(--sans);
+  --t-control: 500 12.5px/1 var(--sans);
+  --t-2: 400 12px/1.45 var(--sans);
+  --t-meta: 500 11px/1 var(--sans);        /* + mayúsculas y letter-spacing .04em (clase .t-meta) */
+  --m-terminal: 400 13px/1.6 var(--mono);  /* fila 20.8 */
+  --m-editor: 400 12.5px/1.65 var(--mono);
+  --m-base: 400 12px/1.45 var(--mono);     /* ramas, rutas */
+  --m-meta: 400 11px/1 var(--mono);        /* IDs, contadores */
+
+  /* Espaciado base 4 */
+  --e-2: 2px; --e-4: 4px; --e-6: 6px; --e-8: 8px; --e-12: 12px; --e-16: 16px; --e-20: 20px; --e-24: 24px;
+
+  /* Alturas y anchos */
+  --alto-barra: 44px; --alto-tabs: 36px; --ancho-tab: 220px;
+  --alto-fila-densa: 28px; --alto-fila: 30px; --alto-control: 28px; --alto-cabecera-seccion: 34px;
+  --alto-franja: 34px; --alto-pie-arena: 28px;
+  --ancho-riel: 56px; --ancho-lateral: 260px; --ancho-inspector: 300px; --alto-dock: 260px;
+  --ancho-hoja: 560px; --ancho-hoja-ancha: 640px; --ancho-paleta: 600px; --ancho-bandeja: 400px;
+
+  /* Radios */
+  --r-insignia: 4px; --r-fila: 6px; --r-control: 7px; --r-panel: 10px; --r-hoja: 12px;
+  --r-riel: 20px; --r-riel-activo: 12px; --r-pildora: 999px;
+
+  /* Capas */
+  --z-fijo: 10; --z-dock: 20; --z-flotante: 30; --z-bandeja: 35; --z-aviso: 38; --z-hoja: 40; --z-paleta: 45; --z-permiso: 50;
+
+  /* Duración: 0 en lo que toca la terminal; nada por encima de 150 ms; curva única. */
+  --d-hover: 80ms; --d-menu: 120ms; --d-hoja: 150ms; --curva: ease-out;
+
+  --sombra-menu: 0 8px 24px rgba(0, 0, 0, .4);
+  --sombra-hoja: 0 12px 40px rgba(0, 0, 0, .5);
+  --sombra-dock: 0 -12px 40px rgba(0, 0, 0, .5);
+}

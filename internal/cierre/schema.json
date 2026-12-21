@@ -1,0 +1,14 @@
+{"title":"cierre v2","type":"object","additionalProperties":false,
+ "required":["bitacora","decisiones","convenciones","problemas","casillas_cumplidas","resumen"],
+ "properties":{
+  "bitacora":{"type":"array","items":{"type":"string"}},
+  "decisiones":{"type":"array","items":{"type":"object","additionalProperties":false,
+    "required":["que","por_que","tema","alternativas"],
+    "properties":{"que":{"type":"string"},"por_que":{"type":"string"},"tema":{"type":"string"},"alternativas":{"type":"array","items":{"type":"string"}}}}},
+  "convenciones":{"type":"array","items":{"type":"object","additionalProperties":false,
+    "required":["regla","tema"],
+    "properties":{"regla":{"type":"string"},"tema":{"type":"string"}}}},
+  "problemas":{"type":"array","items":{"type":"string"}},
+  "casillas_cumplidas":{"type":"array","items":{"type":"integer"}},
+  "resumen":{"type":"string"},
+  "hilo_sugerido":{"type":"string"}}}

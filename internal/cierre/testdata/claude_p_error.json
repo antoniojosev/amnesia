@@ -1,0 +1,13 @@
+{
+ "type": "result",
+ "subtype": "success",
+ "is_error": true,
+ "duration_ms": 10658,
+ "num_turns": 2,
+ "stop_reason": "tool_use",
+ "session_id": "00000000-0000-4000-8000-000000000000",
+ "total_cost_usd": 0.120944,
+ "terminal_reason": "completed",
+ "api_error_status": 529,
+ "result": "API Error: 529 Overloaded. This is a server-side issue, usually temporary — try again in a moment."
+}

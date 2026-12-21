@@ -1,0 +1,68 @@
+/* Base global. Los valores salen de tokens.css; los componentes base, de componentes.css. */
+@import './tokens.css';
+@import './componentes.css';
+@import './tablero.css';
+@import './inspector.css';
+@import './superficies.css';
+@import './marco.css';
+@import './terminal-general.css';
+@import './hojas.css';
+@import '@fontsource/geist-sans/400.css';
+@import '@fontsource/geist-sans/500.css';
+@import '@fontsource/geist-sans/600.css';
+@import '@fontsource/geist-sans/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+/* Iconos de Nerd Fonts (v3.4.0, MIT): los prompts tipo powerlevel10k los usan.
+   Solo símbolos: el texto sigue en JetBrains Mono y esta fuente entra de respaldo. */
+@font-face {
+  font-family: 'Symbols Nerd Font Mono';
+  src: url('../fuentes/SymbolsNerdFontMono.woff2') format('woff2');
+  font-display: block;
+}
+
+html, body { margin: 0; height: 100%; }
+body {
+  overflow: auto;
+  background: var(--fondo-app);
+  font-family: var(--sans);
+  color: var(--texto-control);
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; white-space: nowrap; }
+#app { height: 100%; }
+
+/* Foco visible en todo lo que se alcanza con el teclado (S06). Los campos pintan el suyo propio. */
+:focus-visible { outline: 2px solid var(--primario); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, .xterm textarea:focus-visible { outline: none; }
+
+/* Quien pide menos movimiento no ve animaciones ni transiciones (S06). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@keyframes amn-spin { to { transform: rotate(360deg); } }
+@keyframes amn-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Hover de v1 que no se pueden poner inline (se irán al migrar cada zona a componentes base). */
+.h-fila:hover { background: var(--fondo-control) !important; }
+.h-tarjeta:hover { background: var(--fondo-tarjeta) !important; }
+.h-menu:hover { background: var(--fondo-activo) !important; }
+.h-chip:hover { background: var(--fondo-hover) !important; }
+.h-avanzado:hover { color: var(--texto-2) !important; }
+.h-x:hover { color: var(--texto) !important; }
+.h-claro:hover { color: var(--texto-2) !important; }
+.h-peligro:hover { color: var(--error) !important; }
+.h-boton:hover { background: var(--fondo-control) !important; }
+.h-ver:hover { background: var(--fondo-panel) !important; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--fondo-hover); border-radius: 5px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Superficie Git: acciones de fila y de sección que aparecen al pasar el ratón, como en VS Code. */
+.g-acc { display: none; }
+.h-fila:hover .g-acc, .g-sec:hover .g-acc { display: flex; }
+.g-btn:hover:not(:disabled) { background: var(--fondo-hover) !important; color: var(--texto) !important; }

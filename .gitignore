@@ -1,0 +1,15 @@
+/bin/
+/internal/distros/incrustado/datos/*.gz
+/web/dist/
+/web/node_modules/
+*.db
+*.db-wal
+*.db-shm
+node_modules/
+.claude/settings.local.json
+
+# Espacio de trabajo local de Go: apunta a copias
+# locales de dependencias propias y depende de la ruta de cada máquina.
+/go.work
+/go.work.sum
+/dist/

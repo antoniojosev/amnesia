@@ -1,0 +1,22 @@
+name: tienda
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: no-es-un-secreto-real
+    ports:
+      - "5432:5432"
+  cache:
+    image: redis:7
+  mailer:
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025"]
+  web:
+    build: .
+    container_name: tienda-web
+    depends_on:
+      db:
+        condition: service_healthy
+      cache: {}
+    ports:
+      - "${WEB_PORT:-8000}:8000"
