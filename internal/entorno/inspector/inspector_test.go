@@ -79,7 +79,10 @@ func (e *entornoDePrueba) pedir(t testing.TB, metodo, ruta string, cab map[strin
 		t.Fatal(err)
 	}
 	defer resp.Body.Close()
-	b, _ := io.ReadAll(resp.Body)
+	b, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatalf("leyendo la respuesta (%d bytes leídos, Content-Length %d): %v", len(b), resp.ContentLength, err)
+	}
 	return resp.StatusCode, resp.Header, b
 }
 
