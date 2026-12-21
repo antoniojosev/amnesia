@@ -278,12 +278,18 @@ describe('Rutas y commits de la terminal de una tarjeta (V5 · V6)', () => {
   async function pinchar(page, daemon, col, fila) {
     await page.waitForFunction(() => document.querySelector('.xterm-screen')?.getBoundingClientRect().width > 0, null, ESPERA);
     for (let i = 0; i < 50 && !daemon.tam; i++) await page.waitForTimeout(50);
-    const r = await page.locator('.xterm-screen').boundingBox();
-    const x = r.x + (col + 0.5) * (r.width / daemon.tam.cols), y = r.y + (fila + 0.5) * (r.height / daemon.tam.rows);
+    // La celda se recalcula en cada intento: en una máquina lenta la terminal se reajusta (otro `tam`, otro
+    // tamaño de pantalla) después del primer cálculo y el ratón quedaría sobre otra celda.
+    const celda = async () => {
+      const r = await page.locator('.xterm-screen').boundingBox();
+      return { x: r.x + (col + 0.5) * (r.width / daemon.tam.cols), y: r.y + (fila + 0.5) * (r.height / daemon.tam.rows) };
+    };
     // Hasta que xterm marque un enlace bajo el ratón (cursor de mano): en una máquina lenta la salida y el
     // proveedor de enlaces tardan más que un tiempo fijo.
     const enEnlace = () => page.evaluate(() => !!document.querySelector('.xterm.xterm-cursor-pointer, .xterm .xterm-cursor-pointer'));
+    let { x, y } = await celda();
     for (let i = 0; i < 40 && !(await enEnlace()); i++) {
+      ({ x, y } = await celda());
       await page.mouse.move(x, y - 3);
       await page.mouse.move(x, y);
       await page.waitForTimeout(200);

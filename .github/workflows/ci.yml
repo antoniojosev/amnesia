@@ -2,9 +2,10 @@
 # Chromium). La interfaz va primero porque el binario la embebe (web/dist).
 name: CI
 
+# El push solo en main: las demás ramas se prueban por su PR (antes cada PR corría dos veces).
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
 
 permissions:
