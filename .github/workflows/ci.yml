@@ -1,4 +1,4 @@
-# Pruebas de cada push y pull request: Go (vet, test, formato) y la interfaz (tipos, build, e2e con
+# Pruebas de cada push y pull request: Go (vet, test, formato, govulncheck) y la interfaz (tipos, build, e2e con
 # Chromium). La interfaz va primero porque el binario la embebe (web/dist).
 name: CI
 
@@ -37,6 +37,8 @@ jobs:
           if [ -n "$sin_formato" ]; then echo "$sin_formato"; exit 1; fi
       - run: go vet ./...
       - run: go test ./...
+      - name: Vulnerabilidades conocidas (govulncheck)
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
 
   e2e:
     name: Interfaz e2e

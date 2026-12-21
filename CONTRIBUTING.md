@@ -3,6 +3,8 @@
 Gracias por querer aportar. amnesia está en **alpha**: las piezas cambian rápido, así que antes de un
 cambio grande abre un issue y lo hablamos.
 
+Quien participa en el proyecto sigue el [código de conducta](CODE_OF_CONDUCT.md).
+
 ## Licencia y CLA
 
 amnesia se distribuye bajo la **GNU Affero General Public License v3.0** (`LICENSE`).
@@ -33,4 +35,6 @@ El texto que vale es el de `CLA.md`.
 
 ## Seguridad
 
-Si encuentras un fallo de seguridad, no abras un issue público: escribe a antoniovila.dev@gmail.com.
+Si encuentras un fallo de seguridad, no abras un issue público: usa el
+[reporte privado de vulnerabilidades](https://github.com/antoniojosev/amnesia/security/advisories/new)
+de GitHub o escribe a antoniovila.dev@gmail.com.

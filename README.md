@@ -136,8 +136,9 @@ access or lifecycle of the daemon. `allow_network: true` exposes the API to your
 plain HTTP: only use it on a trusted network or behind a tunnel.
 
 What is protected and how to separate environments (another user, another distro) is in
-[SECURITY.md](SECURITY.md) (in Spanish). To report a vulnerability, email
-antoniovila.dev@gmail.com instead of opening a public issue.
+[SECURITY.md](SECURITY.md) (in Spanish). To report a vulnerability, use
+[private vulnerability reporting](https://github.com/antoniojosev/amnesia/security/advisories/new)
+or email antoniovila.dev@gmail.com instead of opening a public issue.
 
 ## Build from source
 
@@ -163,7 +164,9 @@ The interface tests run with `npm run test:e2e` in `web/` (they need Chromium; s
 
 amnesia is in alpha and changes quickly: open an issue before a big change. Your first pull request
 needs the [Contributor License Agreement](CLA.md) signed once; a bot will comment on the PR with a
-link. Details in [CONTRIBUTING.md](CONTRIBUTING.md) (in Spanish).
+link. Details in [CONTRIBUTING.md](CONTRIBUTING.md) (in Spanish). Questions and ideas go to
+[Discussions](https://github.com/antoniojosev/amnesia/discussions). Everyone taking part follows the
+[Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

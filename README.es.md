@@ -136,8 +136,9 @@ configuración, el acceso ni el ciclo de vida del daemon. `allow_network: true` 
 red por HTTP sin cifrar: úsalo solo en una red de confianza o detrás de un túnel.
 
 Qué se protege y cómo separar entornos (otro usuario, otra distro) está en
-[SECURITY.md](SECURITY.md). Para avisar de una vulnerabilidad, escribe a
-antoniovila.dev@gmail.com en vez de abrir un issue público.
+[SECURITY.md](SECURITY.md). Para avisar de una vulnerabilidad, usa el
+[reporte privado de vulnerabilidades](https://github.com/antoniojosev/amnesia/security/advisories/new)
+o escribe a antoniovila.dev@gmail.com en vez de abrir un issue público.
 
 ## Compilar desde el código
 
@@ -163,7 +164,9 @@ Las pruebas de la interfaz se corren con `npm run test:e2e` en `web/` (necesitan
 
 amnesia está en alpha y cambia rápido: abre un issue antes de un cambio grande. Tu primer pull
 request necesita el [Contributor License Agreement](CLA.md) firmado una vez; un bot comenta en el PR
-con el enlace. Detalles en [CONTRIBUTING.md](CONTRIBUTING.md).
+con el enlace. Detalles en [CONTRIBUTING.md](CONTRIBUTING.md). Las preguntas e ideas van a
+[Discussions](https://github.com/antoniojosev/amnesia/discussions). Quien participa sigue el
+[código de conducta](CODE_OF_CONDUCT.md) (en inglés).
 
 ## Licencia
 

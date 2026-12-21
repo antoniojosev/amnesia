@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an idea or an improvement for amnesia.
+labels: [enhancement, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or Spanish. For open-ended ideas or questions, [Discussions](https://github.com/antoniojosev/amnesia/discussions) may be a better place.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like
+      description: How you imagine it working. Screenshots or sketches welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Workarounds you use now, or how other tools solve it.
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - "No"
+        - Yes, with some guidance
+        - Yes, I can send a PR

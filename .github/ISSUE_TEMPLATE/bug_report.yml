@@ -1,0 +1,78 @@
+name: Bug report
+description: Something in amnesia doesn't work as expected.
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. You can write in English or Spanish.
+        **Security issues:** don't open a public issue — use [private vulnerability reporting](https://github.com/antoniojosev/amnesia/security/advisories/new).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create a card in …
+        2. Click “Trabajar”
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: amnesia version
+      description: Output of `amnesia version`.
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux (x86_64)
+        - Linux (arm64)
+        - Windows + WSL2
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and version
+      placeholder: Ubuntu 24.04, Arch, Fedora 41, Windows 11 + Ubuntu on WSL2…
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent involved
+      multiple: true
+      options:
+        - Claude Code
+        - OpenCode
+        - None / not agent-related
+  - type: input
+    id: agent-version
+    attributes:
+      label: Agent version
+      description: Output of `claude --version` or `opencode --version`, if an agent is involved.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Daemon log
+      description: |
+        On Linux: `journalctl --user -u amnesia -n 200 --no-pager`. Please check it for anything private before pasting.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this isn't a duplicate.
+          required: true

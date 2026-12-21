@@ -1,0 +1,32 @@
+# Actualizaciones de dependencias: un PR semanal por ecosistema con las menores y parches agrupados;
+# cada versión mayor llega en su propio PR para probarla aparte. La CI corre en cada PR y nada se
+# fusiona solo. Las actualizaciones de seguridad llegan en cuanto hay aviso, fuera del calendario.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      go-menores:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    groups:
+      web-menores:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
