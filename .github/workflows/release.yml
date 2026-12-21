@@ -22,9 +22,12 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
+      # El último parche de Go 1.26 (go.mod fija solo el mínimo): los binarios salen con los
+      # arreglos de seguridad de la biblioteca estándar, y govulncheck avisa si falta alguno.
       - uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version: '1.26'
+          check-latest: true
       - name: Binarios
         run: make dist
       - name: Pruebas
