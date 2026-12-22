@@ -30,6 +30,17 @@ breaking changes; they are always listed under **Changed**.
   with shellcheck and installs it in clean Ubuntu and Alpine containers.
 - Release notes now come from this changelog and say how to update.
 
+### Fixed
+
+- **Environment proxy could cut responses short.** When an app answered while the proxy was still
+  reading the end of a large request body (an upload), the response reached the browser truncated.
+  The proxy now reads and writes at the same time (HTTP/1 full duplex).
+
+### Security
+
+- Release binaries carry a signed build provenance attestation; verify a download with
+  `gh attestation verify <file> --repo antoniojosev/amnesia`.
+
 ## [0.1.1] - 2026-12-21
 
 Security update. All users of 0.1.0 should update: replace the binary and restart the daemon.

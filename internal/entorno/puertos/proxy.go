@@ -245,6 +245,11 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	rc := http.NewResponseController(w)
 	_ = rc.SetReadDeadline(time.Time{})
 	_ = rc.SetWriteDeadline(time.Time{})
+	// Dúplex completo: en HTTP/1, Go deja de poder leer el cuerpo de la petición en cuanto se escribe la
+	// respuesta. Si la app contesta mientras el transporte aún lee el cuerpo entrante (aunque sea la
+	// última lectura que confirma el final), esa lectura falla, el transporte cierra la conexión con la
+	// app y la respuesta llega cortada al navegador. Un proxy lee y escribe a la vez.
+	_ = rc.EnableFullDuplex()
 
 	pre := prefijo + slug
 	destino := "127.0.0.1:" + strconv.Itoa(puerto)
