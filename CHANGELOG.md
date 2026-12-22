@@ -23,6 +23,11 @@ breaking changes; they are always listed under **Changed**.
   Claude Code, OpenCode and `gh` as the daemon sees them (its `PATH` can differ from your
   terminal’s), and the data folder’s permissions and free space. Each problem comes with how to fix
   it; `--json` for scripts; exit code 1 when something fails. New route `GET /api/diagnostico`.
+- **One-line installer** for Linux: `curl -fsSL https://raw.githubusercontent.com/antoniojosev/amnesia/main/install.sh | sh`.
+  It picks amd64 or arm64, verifies the download against `SHA256SUMS`, checks the binary runs,
+  installs it to `~/.local/bin` without root, enables (or restarts) the systemd user service, asks
+  before enabling lingering and ends with `amnesia doctor`. Running it again updates. CI checks it
+  with shellcheck and installs it in clean Ubuntu and Alpine containers.
 - Release notes now come from this changelog and say how to update.
 
 ## [0.1.1] - 2026-12-21
