@@ -8,7 +8,10 @@ on:
     tags: ['v*']
 
 permissions:
-  contents: write
+  contents: write # crear la release
+  id-token: write # firmar la procedencia (Sigstore)
+  attestations: write
+  artifact-metadata: write
 
 jobs:
   release:
@@ -38,6 +41,15 @@ jobs:
           v="$("$RUNNER_TEMP/amnesia-linux-amd64/amnesia" version)"
           echo "amnesia version: $v"
           test "$v" = "$GITHUB_REF_NAME"
+      # Procedencia firmada (SLSA): quien baja un archivo puede comprobar que lo construyó este flujo
+      # desde este commit con «gh attestation verify <archivo> --repo antoniojosev/amnesia».
+      - name: Procedencia de los binarios
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            dist/amnesia-linux-amd64.tar.gz
+            dist/amnesia-linux-arm64.tar.gz
+            dist/amnesia-windows-amd64.exe
       - name: Borrador de release
         env:
           GH_TOKEN: ${{ github.token }}
