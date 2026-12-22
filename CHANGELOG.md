@@ -29,6 +29,8 @@ breaking changes; they are always listed under **Changed**.
   before enabling lingering and ends with `amnesia doctor`. Running it again updates. CI checks it
   with shellcheck and installs it in clean Ubuntu and Alpine containers.
 - Release notes now come from this changelog and say how to update.
+- README: one-line install first, a troubleshooting section, badges, how to verify a download and a
+  clear “macOS isn’t supported yet”.
 
 ### Fixed
 

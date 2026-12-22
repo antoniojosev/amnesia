@@ -1,5 +1,9 @@
 # amnesia
 
+[![CI](https://github.com/antoniojosev/amnesia/actions/workflows/ci.yml/badge.svg)](https://github.com/antoniojosev/amnesia/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/antoniojosev/amnesia)](https://github.com/antoniojosev/amnesia/releases/latest)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+
 **Split the work across agents. Step in only when they call.**
 
 amnesia is a board for coding agents running in parallel. Every task is a card with its own git
@@ -42,7 +46,7 @@ amnesia server; each agent talks to its provider with your own account.
 
 ## Requirements
 
-- **Linux** (x86_64 or arm64) with systemd, or **Windows 10/11 with WSL2**.
+- **Linux** (x86_64 or arm64) with systemd, or **Windows 10/11 with WSL2**. macOS isn’t supported yet.
 - **git**.
 - **Claude Code** (`claude`) and/or **OpenCode** (`opencode`), installed and signed in. amnesia uses
   your install and your account, without touching their configuration.
@@ -51,6 +55,19 @@ amnesia server; each agent talks to its provider with your own account.
 - A browser window of at least 1024×720. There is no mobile app.
 
 ## Install on Linux
+
+One line, no root:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/antoniojosev/amnesia/main/install.sh | sh
+```
+
+It downloads the latest release for your architecture, verifies it against `SHA256SUMS`, installs
+it to `~/.local/bin`, enables the systemd user service and ends with `amnesia doctor`. Read
+[`install.sh`](install.sh) first if you prefer; running it again updates amnesia.
+
+<details>
+<summary>Or step by step</summary>
 
 Download the binary for your architecture (`amd64` or `arm64`) from the
 [latest release](https://github.com/antoniojosev/amnesia/releases/latest) and put it on your `PATH`:
@@ -70,6 +87,8 @@ systemctl --user daemon-reload
 systemctl --user enable --now amnesia.service
 loginctl enable-linger "$USER"   # optional: keep it running after you log out
 ```
+
+</details>
 
 Then open the interface:
 
@@ -137,6 +156,23 @@ rm ~/.config/systemd/user/amnesia.service ~/.local/bin/amnesia
 rm -rf ~/.amnesia   # deletes your boards and settings
 ```
 
+## Troubleshooting
+
+Start with `amnesia doctor`: it checks the daemon, the service, the tools amnesia uses and the data
+folder, and says how to fix what it finds. Paste its output in bug reports.
+
+| Problem | What to do |
+|---|---|
+| `amnesia open` does nothing or can’t connect | The daemon isn’t running: `systemctl --user status amnesia`, and the reason in `journalctl --user -u amnesia -n 50`. |
+| “Port 9810 is in use” | Another program has it. Close it, or set `listen` in `~/.amnesia/config.yaml` and restart. |
+| The browser asks you to sign in | Run `amnesia open` again: it opens a fresh one-time link. |
+| amnesia stops when you log out | Enable lingering: `loginctl enable-linger "$USER"`. |
+| A card can’t find `claude`, `opencode` or `gh` | The service keeps the `PATH` of the terminal where it was set up. From a terminal where the tool works: `amnesia setup systemd && systemctl --user daemon-reload && systemctl --user restart amnesia`. |
+| A WSL distro doesn’t show up on Windows | It must be WSL 2 (`wsl -l -v`); convert it with `wsl --set-version <distro> 2`. |
+
+If something else breaks, [open an issue](https://github.com/antoniojosev/amnesia/issues/new/choose)
+with the output of `amnesia doctor`.
+
 ## Security
 
 The daemon listens on loopback (`127.0.0.1:9810` by default) and **every API call requires a
@@ -149,6 +185,9 @@ What is protected and how to separate environments (another user, another distro
 [SECURITY.md](SECURITY.md) (in Spanish). To report a vulnerability, use
 [private vulnerability reporting](https://github.com/antoniojosev/amnesia/security/advisories/new)
 or email antoniovila.dev@gmail.com instead of opening a public issue.
+
+Release files from v0.2.0 on carry a signed build provenance attestation. To check that a download
+was built by this repository’s release workflow: `gh attestation verify <file> --repo antoniojosev/amnesia`.
 
 ## Build from source
 
@@ -178,6 +217,9 @@ link. Details in [CONTRIBUTING.md](CONTRIBUTING.md) (in Spanish). Questions and 
 [Discussions](https://github.com/antoniojosev/amnesia/discussions). Everyone taking part follows the
 [Code of Conduct](CODE_OF_CONDUCT.md).
 
+If amnesia is useful to you, a ⭐ on the repository helps more people find it.
+
 ## License
+
 
 [GNU Affero General Public License v3.0](LICENSE).
