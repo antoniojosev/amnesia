@@ -69,9 +69,11 @@ function falsa(oculta) {
   window.Notification = N;
   try { localStorage.setItem('amnesia.notificar', '1'); } catch { /* sin almacenamiento */ }
   if (oculta) document.hasFocus = () => false;
+  window.__abiertos = [];
+  window.open = (url) => { window.__abiertos.push(url); return null; };
 }
 
-async function abrir({ oculta = false } = {}) {
+async function abrir({ oculta = false, actualizacion } = {}) {
   const ctx = await navegador.newContext({ viewport: { width: 1500, height: 950 } });
   await ctx.addInitScript(falsa, oculta);
   const page = await ctx.newPage();
@@ -86,6 +88,7 @@ async function abrir({ oculta = false } = {}) {
     return q.fulfill({ json: { ...t, tablero: 'acme', origen: { tipo: 'manual' }, entorno: {}, despliegue: {}, spec: [], bitacora: [], decisiones: [], problemas: [], sesiones: [], repos: [], creada: hace(9000), estado_desde: hace(3600) } });
   });
   await page.route(/\/api\/yo$/, (q) => q.fulfill({ json: { persona: 'ana', host: 'local' } }));
+  if (actualizacion) await page.route(/\/api\/actualizacion$/, (q) => q.fulfill({ json: actualizacion }));
   await page.route(/\/api\/terminales(\?.*)?$/, (q) => q.fulfill({ json: [] }));
   await page.route(/\/api\/workspaces\/acme\/hilos(\?.*)?$/, (q) => q.fulfill({ json: [] }));
   await page.routeWebSocket(/\/api\/foto\/ws$/, (ws) => { daemon.sockets.push(ws); ws.send(JSON.stringify(daemon.foto)); });
@@ -185,5 +188,49 @@ describe('Alertas y Bandeja v2', () => {
     assert.equal(n[0].cuerpo, 'Un agente espera tu respuesta.');
     assert.doesNotMatch(JSON.stringify(n), /Borrar|clientes|prod/);
     await ctx.close();
+  });
+  it('una versión nueva es novedad azul hasta verla; la de seguridad lo dice; al día o apagada no hay nada', async () => {
+    const NUEVA = { activa: true, actual: 'v0.1.1', ultima: 'v0.2.0', hay: true, seguridad: true, url: 'https://github.com/antoniojosev/amnesia/releases/tag/v0.2.0', publicada: hace(3600) };
+    const { ctx, page, errores } = await abrir({ actualizacion: NUEVA });
+    await abrirBandeja(page);
+    await page.locator('[data-alerta="version"]').waitFor(ESPERA);
+    assert.ok((await titulos(page, 'novedades')).includes('amnesia v0.2.0'));
+    assert.match(await page.locator('[data-alerta="version"]').innerText(), /actualización de seguridad · tienes v0\.1\.1[\s\S]*Ver novedades/);
+    assert.equal(await page.locator('[data-toast]').count(), 0, 'una novedad no interrumpe');
+    await page.locator('[data-alerta="version"] [data-accion-alerta]').click();
+    assert.deepEqual(await page.evaluate(() => window.__abiertos), [NUEVA.url], 'abre las notas de la release');
+    await abrirBandeja(page);
+    assert.equal(await page.locator('[data-alerta="version"]').count(), 0, 'vista: ya no está');
+    await page.reload();
+    await page.locator('[data-insignia-bandeja]').waitFor(ESPERA);
+    await abrirBandeja(page);
+    await page.locator('[data-alerta]').first().waitFor(ESPERA);
+    assert.equal(await page.locator('[data-alerta="version"]').count(), 0, 'y se recuerda al recargar');
+    assert.deepEqual(errores, []);
+    await ctx.close();
+
+    // Sin seguridad, y «Marcar visto» también la apaga.
+    const b = await abrir({ actualizacion: { ...NUEVA, ultima: 'v0.3.0', seguridad: false } });
+    await abrirBandeja(b.page);
+    await b.page.locator('[data-alerta="version"]').waitFor(ESPERA);
+    assert.ok((await titulos(b.page, 'novedades')).includes('amnesia v0.3.0'));
+    assert.match(await b.page.locator('[data-alerta="version"]').innerText(), /hay una versión nueva · tienes v0\.1\.1/);
+    await b.page.locator('[data-marcar-visto]').click();
+    assert.equal(await b.page.locator('[data-alerta="version"]').count(), 0);
+    await b.ctx.close();
+
+    for (const actualizacion of [
+      { activa: true, actual: 'v0.2.0', ultima: 'v0.2.0', hay: false, seguridad: false },
+      { activa: false, actual: 'dev', hay: false, seguridad: false },
+      undefined, // daemon anterior: 404
+    ]) {
+      const c = await abrir({ actualizacion });
+      await abrirBandeja(c.page);
+      await c.page.locator('[data-alerta]').first().waitFor(ESPERA);
+      await c.page.waitForTimeout(300);
+      assert.equal(await c.page.locator('[data-alerta="version"]').count(), 0, JSON.stringify(actualizacion));
+      assert.deepEqual(c.errores, []);
+      await c.ctx.close();
+    }
   });
 });

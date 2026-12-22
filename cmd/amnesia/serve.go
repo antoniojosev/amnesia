@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/antoniojosev/amnesia/internal/acceso"
+	"github.com/antoniojosev/amnesia/internal/actualizacion"
 	"github.com/antoniojosev/amnesia/internal/aislamiento"
 	"github.com/antoniojosev/amnesia/internal/entornovar"
 	"github.com/antoniojosev/amnesia/internal/transport/codigoapi"
@@ -209,6 +210,11 @@ func servir(ctx context.Context, cfg config.Config, rutas config.RutasAmnesia, p
 	}
 	tr.PRDeHilo = prsGitHub.PRDeHilo
 	go prsGitHub.Correr(ctx)
+	// Aviso de versiones nuevas: la última release de GitHub, como mucho una vez al día.
+	versionNueva := &actualizacion.Comprobador{
+		Actual: version.Version, Activa: cfg.Actualizaciones.Activa(), Ruta: filepath.Join(rutas.Home, "actualizacion.json"),
+	}
+	go versionNueva.Correr(ctx)
 	// Puente de agentes: un claude u opencode abierto a mano en cualquier terminal de
 	// amnesia conoce amnesia y puede usar la interfaz, sin tocar su configuración.
 	tr.Host = cfg.Host
@@ -491,8 +497,9 @@ func servir(ctx context.Context, cfg config.Config, rutas config.RutasAmnesia, p
 				Aislamiento: func() []aislamiento.Hallazgo {
 					return aislamiento.Revisar(aislamiento.Datos{AuthPermisivo: cfg.Auth == acceso.ModoPermisivo, PermiteRed: cfg.PermitirRed})
 				},
-				Token: token,
-				Ramas: &ramas.Servicio{Clasificador: ramas.Claude{}},
+				Token:         token,
+				Ramas:         &ramas.Servicio{Clasificador: ramas.Claude{}},
+				Actualizacion: versionNueva,
 			})
 		}},
 	})
@@ -609,6 +616,8 @@ type depsRutas struct {
 	// Aislamiento revisa lo que rompe la separación entre entornos en este sistema
 	// (GET /api/aislamiento; nil = sin esa ruta).
 	Aislamiento func() []aislamiento.Hallazgo
+	// Actualizacion dice si hay una versión nueva (GET /api/actualizacion; nil = sin esa ruta).
+	Actualizacion *actualizacion.Comprobador
 }
 
 // registrarRutas monta todas las rutas del daemon. Está aparte de servir para
@@ -701,6 +710,9 @@ func registrarRutas(mux *http.ServeMux, d depsRutas) {
 	}
 	if d.Acceso != nil {
 		d.Acceso.Registrar(mux)
+	}
+	if d.Actualizacion != nil {
+		mux.Handle("GET /api/actualizacion", d.Actualizacion.Manejador())
 	}
 	if d.Aislamiento != nil {
 		mux.HandleFunc("GET /api/aislamiento", func(w http.ResponseWriter, _ *http.Request) {

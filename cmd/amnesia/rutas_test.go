@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"github.com/antoniojosev/amnesia/internal/actualizacion"
 	"io"
 	"log/slog"
 	"net"
@@ -88,6 +89,8 @@ func TestMuxCompletoSinConflictos(t *testing.T) {
 			Permisos:  app.NuevoPermisos(tr, time.Second, nil),
 			PRs:       &app.DetectorPRs{Trabajo: tr},
 			PRsGitHub: &app.PRsGitHub{Trabajo: tr},
+			// Sin red: dev no consulta; la ruta responde el estado igual.
+			Actualizacion: &actualizacion.Comprobador{Actual: "dev", Activa: true},
 		})
 	}()
 
@@ -96,6 +99,7 @@ func TestMuxCompletoSinConflictos(t *testing.T) {
 		quiero       int
 	}{
 		{"GET", "/api/tableros", 200},
+		{"GET", "/api/actualizacion", 200},
 		// Pestaña PR: tarjeta e hilo inexistentes son 404; sin gh, nunca 500.
 		{"GET", "/api/tableros/nada/tarjetas/X-1/prs", 404},
 		{"GET", "/api/workspaces/nada/hilos/H1/prs", 404},

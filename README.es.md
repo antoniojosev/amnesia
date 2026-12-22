@@ -115,6 +115,11 @@ registro de eventos de los tableros, los workspaces y los tokens de acceso.
 
 ## Actualizar y desinstalar
 
+Una vez al día el daemon pregunta a GitHub por la última versión publicada y, si hay una más nueva,
+lo avisa en la Bandeja de la interfaz (indicando si es de seguridad). Es la única petición que amnesia
+hace por su cuenta y no lleva datos tuyos. Se apaga con `updates.check: false` en `config.yaml` o en
+Configuración.
+
 Para actualizar, reemplaza el binario y reinicia el daemon
 (`systemctl --user restart amnesia`). Los ajustes que solo se aplican al reiniciar ofrecen el botón
 **Reiniciar ahora** en Configuración.

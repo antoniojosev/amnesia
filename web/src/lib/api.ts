@@ -4,6 +4,18 @@ import { notarRespuesta } from './acceso';
 import type { DestinoMandar, HijaVista, MandadoRes, Tarjeta, TableroDetalle, Terminal, TarjetaResumen } from './tipos';
 
 let propio = '';
+/** GET /api/actualizacion: la última release de GitHub que vio el daemon (como mucho una vez al día). */
+export interface EstadoActualizacion {
+  activa: boolean; // la comprobación está encendida y la versión instalada es comparable
+  actual: string;
+  ultima?: string;
+  hay: boolean;
+  seguridad: boolean;
+  url?: string;
+  publicada?: string;
+  comprobada?: string;
+}
+
 export function fijarHostPropio(h: string) { propio = h; }
 
 /** Prefijo de URL para hablar con un host. */
@@ -433,6 +445,8 @@ export const api = {
   yo: () => pedir<{ persona: string; host: string; persona_por_defecto?: boolean }>('GET', '/api/yo'),
   /** Para el daemon y lo vuelve a arrancar (aplica lo que config.yaml solo lee al arrancar). */
   reiniciarDaemon: (host = '') => pedir<{ ok: boolean }>('POST', `${base(host)}/api/daemon/reiniciar`, {}),
+  /** Versión instalada y la última publicada (internal/actualizacion); un daemon antiguo da 404. */
+  actualizacion: () => pedir<EstadoActualizacion>('GET', '/api/actualizacion'),
   /** El daemon responde (tras un reinicio); `inicio` cambia en cada arranque. */
   salud: (host = '') => pedir<{ ok: boolean; inicio?: string }>('GET', `${base(host)}/healthz`),
   git: (r: RefSup) =>

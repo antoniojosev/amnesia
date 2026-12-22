@@ -73,7 +73,19 @@ type Config struct {
 	Permisos Permisos `yaml:"permissions"`
 	// PRs configura el refresco en segundo plano de la pestaña PR.
 	PRs PRs `yaml:"prs"`
+	// Actualizaciones configura el aviso de versiones nuevas.
+	Actualizaciones Actualizaciones `yaml:"updates"`
 }
+
+// Actualizaciones son los ajustes del aviso de versiones nuevas (internal/actualizacion).
+type Actualizaciones struct {
+	// Comprobar: consultar una vez al día la última release en GitHub y avisar en la
+	// interfaz si hay una más nueva. Sin valor = sí; false lo apaga.
+	Comprobar *bool `yaml:"check"`
+}
+
+// Activa dice si se comprueba (por defecto, sí).
+func (a Actualizaciones) Activa() bool { return a.Comprobar == nil || *a.Comprobar }
 
 // PRs son los ajustes del refresco de los pull requests (pestaña PR y
 // pr_estado de las tarjetas y los hilos).

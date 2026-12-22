@@ -115,6 +115,11 @@ boards’ event logs, the workspaces and the access tokens.
 
 ## Update and uninstall
 
+Once a day the daemon asks GitHub for the latest release, and when there is a newer one it shows up
+in the interface’s inbox (marked when it’s a security update). That request is the only one amnesia
+makes on its own; it carries no data about you. Turn it off with `updates.check: false` in
+`config.yaml` or in Configuración.
+
 To update, replace the binary and restart the daemon
 (`systemctl --user restart amnesia`). Settings that only apply on restart offer a
 **Reiniciar ahora** button in Configuración.

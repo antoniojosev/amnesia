@@ -7,6 +7,14 @@ breaking changes; they are always listed under **Changed**.
 
 ## [Unreleased]
 
+### Added
+
+- **New version notice.** Once a day the daemon checks the latest GitHub release and the interface’s
+  inbox shows it, with a link to its notes; security releases say so. The result is cached in
+  `~/.amnesia/actualizacion.json`, so restarts don’t ask again. Turn it off with
+  `updates.check: false`. Builds without a release version (`dev`, a git hash) never check.
+  New route `GET /api/actualizacion`.
+
 ## [0.1.1] - 2026-12-21
 
 Security update. All users of 0.1.0 should update: replace the binary and restart the daemon.

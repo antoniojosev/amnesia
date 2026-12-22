@@ -28,6 +28,7 @@ var Host = []Def{
 	{Clave: "snapshots.max_mb", Tipo: Entero, Min: 0, Max: 1 << 20, Reinicio: true},
 	{Clave: "permissions.wait_s", Tipo: Entero, Min: -1, Max: 600, Reinicio: true},
 	{Clave: "permissions.destructive", Tipo: Lista, Reinicio: true},
+	{Clave: "updates.check", Tipo: Bool, Reinicio: true},
 	// Se lee al momento: no espera a reiniciar.
 	{Clave: "general_access", Tipo: Texto, Opciones: []string{"full", "delegate", "view", "none"}},
 }

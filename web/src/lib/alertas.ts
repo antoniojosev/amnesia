@@ -21,9 +21,10 @@ import { motivo } from './sensor';
 import { estado, mismaRef } from './ui';
 import { yo } from './yo';
 import { arena } from './arena';
+import { versionNueva } from './version';
 
 export type NivelAlerta = 'interrumpe' | 'insignia';
-export type TipoAlerta = 'permiso' | 'pregunta' | 'caida' | 'arena' | 'host' | 'revision' | 'subtareas' | 'hilo-terminado';
+export type TipoAlerta = 'permiso' | 'pregunta' | 'caida' | 'arena' | 'host' | 'revision' | 'subtareas' | 'hilo-terminado' | 'version';
 
 export interface Alerta {
   id: string; // estable mientras dure la causa: así nada avisa dos veces
@@ -42,10 +43,11 @@ export interface Alerta {
 export const TEXTO: Record<TipoAlerta, string> = {
   permiso: 'espera tu decisión', pregunta: 'espera tu respuesta', caida: 'la sesión se detuvo con la tarjeta en curso',
   arena: 'la arena se cayó', host: 'no responde', revision: 'pasó a revisión', subtareas: 'terminaron todas sus subtareas', 'hilo-terminado': 'la IA lo marcó terminado · confirmar',
+  version: 'hay una versión nueva',
 };
 const CUERPO: Record<TipoAlerta, string> = {
   permiso: 'Un agente espera tu decisión.', pregunta: 'Un agente espera tu respuesta.', caida: 'Una sesión se detuvo.', arena: 'Una arena se cayó.',
-  host: 'Un host no responde.', revision: '', subtareas: '', 'hilo-terminado': '',
+  host: 'Un host no responde.', revision: '', subtareas: '', 'hilo-terminado': '', version: '',
 };
 
 const CLAVE_VISTAS = 'amnesia.alertas.vistas';
@@ -65,6 +67,9 @@ function crear() {
   const guardar = (v: Record<string, string>) => { setVistas(v); try { localStorage.setItem(CLAVE_VISTAS, JSON.stringify(v)); } catch { /* sin almacenamiento */ } };
   const marcarVista = (t: Pick<TarjetaVista, 'host' | 'tablero' | 'id'>) => guardar({ ...vistas(), [refDe(t)]: new Date().toISOString() });
   const noVista = (t: TarjetaVista) => { const v = vistas()[refDe(t)]; return !v || v < t.actualizada; };
+  // La versión nueva se marca vista por su número: no vuelve hasta que salga otra.
+  const claveVersion = (v: string) => `version:${v}`;
+  const marcarVersionVista = (v: string) => guardar({ ...vistas(), [claveVersion(v)]: new Date().toISOString() });
 
   const abrir = (t: TarjetaVista) => { estado.abrirTarjeta({ host: t.host, tablero: t.tablero, id: t.id }, t.ws); setUi('pop', false); };
   const tituloDe = (t: TarjetaVista) => `${t.id} · ${t.titulo}`;
@@ -137,6 +142,24 @@ function crear() {
         accion: { texto: 'Abrir', run: () => { estado.abrirHilo(ref, wsH.clave); setUi('pop', false); } },
       });
     }
+    // Versión nueva de amnesia: novedad hasta marcarla vista; la de seguridad lo dice en su texto.
+    const v = versionNueva.nueva();
+    if (v && v.ultima && !vistas()[claveVersion(v.ultima)]) {
+      const ultima = v.ultima;
+      out.push({
+        id: claveVersion(ultima), nivel: 'insignia', tipo: 'version', desde: v.publicada ?? '',
+        titulo: `amnesia ${ultima}`,
+        texto: `${v.seguridad ? 'actualización de seguridad' : TEXTO.version} · tienes ${v.actual}`,
+        accion: {
+          texto: 'Ver novedades',
+          run: () => {
+            if (v.url) window.open(v.url, '_blank', 'noopener,noreferrer');
+            marcarVersionVista(ultima);
+            setUi('pop', false);
+          },
+        },
+      });
+    }
     // Hosts que no responden (el propio no puede avisar de sí mismo).
     for (const h of datos.foto.resumen) {
       if (h.propio || h.estado === 'despierto') continue;
@@ -191,7 +214,10 @@ function crear() {
   const marcarTodoVisto = () => {
     const v = { ...vistas() };
     const ahora = new Date().toISOString();
-    for (const a of novedades()) if (a.tarjeta) v[refDe(a.tarjeta)] = ahora;
+    for (const a of novedades()) {
+      if (a.tarjeta) v[refDe(a.tarjeta)] = ahora;
+      else if (a.tipo === 'version') v[a.id] = ahora;
+    }
     guardar(v);
   };
 

@@ -28,6 +28,7 @@ export const SECCIONES_HOST: Seccion[] = [
       { clave: 'closing.model', nombre: 'Modelo de cierre', defecto: 'haiku', ayuda: 'El que redacta el resumen al cerrar una tarjeta.' },
       { clave: 'prs.refresh_s', nombre: 'Refresco de PRs (s)', defecto: '180', ayuda: 'Cada cuánto se consulta GitHub en segundo plano (mínimo 30; -1 lo apaga).' },
       { clave: 'prs.max_per_cycle', nombre: 'PRs por ronda', defecto: '15', ayuda: 'Cuántas tarjetas o hilos se consultan como mucho en cada ronda.' },
+      { clave: 'updates.check', nombre: 'Avisar de versiones nuevas', defecto: 'sí', ayuda: 'Una vez al día pregunta a GitHub por la última versión publicada y avisa en la Bandeja. Solo contacta con GitHub.' },
     ],
   },
   {
