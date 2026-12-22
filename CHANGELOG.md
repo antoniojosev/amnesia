@@ -7,6 +7,10 @@ breaking changes; they are always listed under **Changed**.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+Install and update in one step, a new-version notice and `amnesia doctor`.
+
 ### Added
 
 - **New version notice.** Once a day the daemon checks the latest GitHub release and the interface’s
@@ -98,6 +102,7 @@ First public release (alpha). Linux (x86_64, arm64) with systemd, and Windows 10
 - Windows + WSL2 builds and passes CI but has not yet been verified on a real machine.
 - macOS is not supported yet.
 
-[Unreleased]: https://github.com/antoniojosev/amnesia/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/antoniojosev/amnesia/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/antoniojosev/amnesia/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/antoniojosev/amnesia/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/antoniojosev/amnesia/releases/tag/v0.1.0
