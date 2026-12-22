@@ -28,8 +28,9 @@ cada agente habla con su proveedor con tu propia cuenta.
   esa carpeta y arranca el agente con el contexto de la tarjeta. Las terminales siguen vivas aunque
   cierres la ventana.
 - **Atender solo cuando te llaman.** Cuando un agente pide permiso, su tarjeta sube arriba y ves el
-  cambio exacto antes de que toque nada. Los comandos destructivos (`rm -rf`, `push --force`,
-  `reset --hard`, `DROP`…) siempre preguntan. amnesia nunca aprueba por ti.
+  cambio exacto antes de que toque nada. amnesia nunca aprueba por ti, y una regla
+  «siempre» nunca cubre los comandos destructivos (`rm -rf`, `push --force`, `reset --hard`,
+  `DROP`…). Lo que ya permitas en Claude Code sigue mandando.
 - **Revisar y fusionar desde la tarjeta.** Una pestaña Git con el diff, donde un comentario en una
   línea le llega al agente, y una pestaña PR para abrirlo, ver los checks y fusionarlo (necesita
   `gh`).

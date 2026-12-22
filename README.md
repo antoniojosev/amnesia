@@ -30,8 +30,9 @@ amnesia server; each agent talks to its provider with your own account.
   terminal in that folder and starts the agent with the card’s context. Terminals stay alive when
   you close the window.
 - **Respond only when called.** When an agent asks for permission, its card moves to the top and
-  you see the exact change before it touches anything. Destructive commands (`rm -rf`,
-  `push --force`, `reset --hard`, `DROP`…) always ask. amnesia never approves for you.
+  you see the exact change before it touches anything. amnesia never approves for you, and an
+  “always” rule never covers destructive commands (`rm -rf`, `push --force`, `reset --hard`,
+  `DROP`…). Whatever you already allow in Claude Code still applies.
 - **Review and merge from the card.** A Git tab with the diff, where a comment on a line goes
   straight to the agent, and a PR tab to open, check and merge (needs `gh`).
 - **The agent keeps the board up to date.** Over MCP it ticks the spec’s checkboxes, records its
