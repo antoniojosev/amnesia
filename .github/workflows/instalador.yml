@@ -1,0 +1,39 @@
+# El instalador (install.sh): shellcheck y una instalación real en contenedores limpios. Aparte de la
+# CI porque baja la release de GitHub, y cada descarga cuenta en las estadísticas: solo corre cuando
+# cambia el instalador y una vez por semana (por si una release nueva lo rompe).
+name: Instalador
+
+on:
+  push:
+    branches: [main]
+    paths: [install.sh, .github/workflows/instalador.yml]
+  pull_request:
+    paths: [install.sh, .github/workflows/instalador.yml]
+  schedule:
+    - cron: '41 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  instalador:
+    name: Instalador
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: shellcheck (sh POSIX)
+        run: shellcheck -s sh install.sh
+      - name: Instalar en contenedores limpios (la última release, sin systemd)
+        run: |
+          for img in ubuntu:24.04 alpine:3; do
+            echo "== $img"
+            docker run --rm -v "$PWD/install.sh:/install.sh:ro" -e AMNESIA_NO_SERVICE=1 "$img" sh -c '
+              set -e
+              if command -v apt-get >/dev/null; then apt-get update -qq && apt-get install -y -qq curl ca-certificates >/dev/null; fi
+              if command -v apk >/dev/null; then apk add -q curl; fi
+              sh /install.sh </dev/null
+              "$HOME/.local/bin/amnesia" version
+              sh /install.sh </dev/null | grep -q "Instalado"   # volver a ejecutarlo no rompe nada
+            '
+          done

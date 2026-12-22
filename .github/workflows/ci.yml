@@ -62,23 +62,3 @@ jobs:
           npm ci --no-audit --no-fund
           npm run test:e2e -- --test-concurrency=1
 
-  instalador:
-    name: Instalador
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: shellcheck (sh POSIX)
-        run: shellcheck -s sh install.sh
-      - name: Instalar en contenedores limpios (la última release, sin systemd)
-        run: |
-          for img in ubuntu:24.04 alpine:3; do
-            echo "== $img"
-            docker run --rm -v "$PWD/install.sh:/install.sh:ro" -e AMNESIA_NO_SERVICE=1 "$img" sh -c '
-              set -e
-              if command -v apt-get >/dev/null; then apt-get update -qq && apt-get install -y -qq curl ca-certificates >/dev/null; fi
-              if command -v apk >/dev/null; then apk add -q curl; fi
-              sh /install.sh </dev/null
-              "$HOME/.local/bin/amnesia" version
-              sh /install.sh </dev/null | grep -q "Instalado"   # volver a ejecutarlo no rompe nada
-            '
-          done
