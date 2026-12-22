@@ -1,0 +1,64 @@
+# Cada día guarda una foto de las descargas de cada release y del tráfico del repo (visitas, clones,
+# de dónde llegan y qué páginas ven) en la rama «stats», en datos/AAAA-MM-DD.json. GitHub solo guarda
+# 14 días de tráfico: así queda el historial. Las descargas son públicas; el tráfico pide permiso de
+# administración (lectura): si el GITHUB_TOKEN no lo tiene, se guarda sin tráfico hasta que exista el
+# secreto STATS_TOKEN (token fine-grained de este repo con «Administration: read»).
+name: Estadísticas
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write # escribir en la rama stats
+
+concurrency:
+  group: estadisticas
+  cancel-in-progress: false
+
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Foto del día
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRAFICO_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+          R: ${{ github.repository }}
+        run: |
+          set -eu
+          hoy="$(date -u +%F)"
+          descargas="$(gh api "repos/$R/releases" --paginate --jq '[.[] | select(.draft | not) | {tag: .tag_name, publicada: .published_at, archivos: [.assets[] | {nombre: .name, descargas: .download_count}]}]' | jq -s 'add // []')"
+          trafico=null
+          if vistas="$(GH_TOKEN="$TRAFICO_TOKEN" gh api "repos/$R/traffic/views" 2>/dev/null)"; then
+            clones="$(GH_TOKEN="$TRAFICO_TOKEN" gh api "repos/$R/traffic/clones")"
+            origenes="$(GH_TOKEN="$TRAFICO_TOKEN" gh api "repos/$R/traffic/popular/referrers")"
+            paginas="$(GH_TOKEN="$TRAFICO_TOKEN" gh api "repos/$R/traffic/popular/paths")"
+            trafico="$(jq -n --argjson v "$vistas" --argjson c "$clones" --argjson o "$origenes" --argjson p "$paginas" '{vistas: $v, clones: $c, origenes: $o, paginas: $p}')"
+          else
+            echo "::notice::Sin permiso para el tráfico: se guardan solo las descargas (añade el secreto STATS_TOKEN)."
+          fi
+          estrellas="$(gh api "repos/$R" --jq .stargazers_count)"
+          jq -n --arg fecha "$hoy" --argjson estrellas "$estrellas" --argjson releases "$descargas" --argjson trafico "$trafico" \
+            '{fecha: $fecha, estrellas: $estrellas, releases: $releases, trafico: $trafico}' > "$RUNNER_TEMP/foto.json"
+          jq -r '"Estrellas: \(.estrellas)", (.releases[] | "\(.tag): \([.archivos[] | select(.nombre != "SHA256SUMS") | .descargas] | add // 0) descargas")' "$RUNNER_TEMP/foto.json" >> "$GITHUB_STEP_SUMMARY"
+          echo "hoy=$hoy" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v7
+        with:
+          ref: stats
+        continue-on-error: true # el primer día la rama no existe
+        id: rama
+      - name: Guardar en la rama stats
+        run: |
+          set -eu
+          if [ "${{ steps.rama.outcome }}" != success ]; then
+            find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+            git init -q -b stats . && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+            printf '# Estadísticas de amnesia\n\nUna foto diaria (datos/AAAA-MM-DD.json) que escribe .github/workflows/estadisticas.yml en main.\n' > README.md
+          fi
+          mkdir -p datos
+          cp "$RUNNER_TEMP/foto.json" "datos/$hoy.json"
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Estadísticas del $hoy" || exit 0
+          git push -q origin stats
