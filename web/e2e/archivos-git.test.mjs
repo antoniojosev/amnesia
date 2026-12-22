@@ -282,15 +282,19 @@ describe('Rutas y commits de la terminal de una tarjeta (V5 · V6)', () => {
     // tamaño de pantalla) después del primer cálculo y el ratón quedaría sobre otra celda.
     const celda = async () => {
       const r = await page.locator('.xterm-screen').boundingBox();
-      return { x: r.x + (col + 0.5) * (r.width / daemon.tam.cols), y: r.y + (fila + 0.5) * (r.height / daemon.tam.rows) };
+      const alto = r.height / daemon.tam.rows;
+      // «fuera» es otra fila: xterm solo vuelve a pedir los enlaces cuando el ratón cambia de celda, y si la
+      // primera pasada llegó antes que la salida, moverse dentro de la misma celda no lo despierta nunca.
+      return { x: r.x + (col + 0.5) * (r.width / daemon.tam.cols), y: r.y + (fila + 0.5) * alto, fuera: r.y + (fila + 5.5) * alto };
     };
     // Hasta que xterm marque un enlace bajo el ratón (cursor de mano): en una máquina lenta la salida y el
     // proveedor de enlaces tardan más que un tiempo fijo.
     const enEnlace = () => page.evaluate(() => !!document.querySelector('.xterm.xterm-cursor-pointer, .xterm .xterm-cursor-pointer'));
     let { x, y } = await celda();
     for (let i = 0; i < 40 && !(await enEnlace()); i++) {
-      ({ x, y } = await celda());
-      await page.mouse.move(x, y - 3);
+      let fuera;
+      ({ x, y, fuera } = await celda());
+      await page.mouse.move(x, fuera);
       await page.mouse.move(x, y);
       await page.waitForTimeout(200);
     }
