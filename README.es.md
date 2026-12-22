@@ -16,7 +16,9 @@ cada agente habla con su proveedor con tu propia cuenta.
 
 [English](README.md) · Alpha · Linux, y Windows con WSL2 · [AGPL-3.0](LICENSE)
 
-![El tablero de amnesia: tarjetas por estado, cada una con su ID y el avance de su spec; una pide permiso](.github/assets/board.webp)
+![Crear una tarjeta en amnesia y pulsar «Trabajar»: la tarjeta recibe su rama y su terminal, y Claude Code empieza en ella](.github/assets/demo.webp)
+
+<sub>En tiempo real, con el tablero de ejemplo.</sub>
 
 ## Qué hace
 

@@ -18,7 +18,9 @@ amnesia server; each agent talks to its provider with your own account.
 > **The interface is in Spanish for now.** English is coming. Commands, flags and `config.yaml`
 > keys are already in English.
 
-![The amnesia board: cards by status, each with its ID and spec progress; one card asks for permission](.github/assets/board.webp)
+![Creating a card in amnesia and pressing “Trabajar”: the card gets its branch and terminal, and Claude Code starts on it](.github/assets/demo.webp)
+
+<sub>Real time, sample board. The interface is in Spanish for now.</sub>
 
 ## What it does
 
