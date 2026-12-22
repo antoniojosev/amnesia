@@ -18,6 +18,11 @@ breaking changes; they are always listed under **Changed**.
   it against `SHA256SUMS`, runs it to check it starts and reports that version, replaces the binary
   atomically and restarts the daemon, then waits until it is back on the new version. It asks before
   restarting (live terminals are cut); `--yes` skips the question and `--check` only reports.
+- **`amnesia doctor`.** Checks the version, the daemon (not running, port taken by another program,
+  running another version), the systemd service and lingering (or the Windows task and WSL), `git`,
+  Claude Code, OpenCode and `gh` as the daemon sees them (its `PATH` can differ from your
+  terminal’s), and the data folder’s permissions and free space. Each problem comes with how to fix
+  it; `--json` for scripts; exit code 1 when something fails. New route `GET /api/diagnostico`.
 - Release notes now come from this changelog and say how to update.
 
 ## [0.1.1] - 2026-12-21

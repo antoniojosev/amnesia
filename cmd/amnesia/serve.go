@@ -7,6 +7,7 @@ import (
 	"github.com/antoniojosev/amnesia/internal/acceso"
 	"github.com/antoniojosev/amnesia/internal/actualizacion"
 	"github.com/antoniojosev/amnesia/internal/aislamiento"
+	"github.com/antoniojosev/amnesia/internal/diagnostico"
 	"github.com/antoniojosev/amnesia/internal/entornovar"
 	"github.com/antoniojosev/amnesia/internal/transport/codigoapi"
 	"github.com/antoniojosev/amnesia/internal/transport/general"
@@ -714,6 +715,11 @@ func registrarRutas(mux *http.ServeMux, d depsRutas) {
 	if d.Actualizacion != nil {
 		mux.Handle("GET /api/actualizacion", d.Actualizacion.Manejador())
 	}
+	// Lo que amnesia doctor solo puede saber desde el daemon: qué herramientas ve en su PATH.
+	mux.HandleFunc("GET /api/diagnostico", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(diagnostico.Herramientas(r.Context(), diagnostico.HerramientasDeAmnesia))
+	})
 	if d.Aislamiento != nil {
 		mux.HandleFunc("GET /api/aislamiento", func(w http.ResponseWriter, _ *http.Request) {
 			w.Header().Set("Content-Type", "application/json")

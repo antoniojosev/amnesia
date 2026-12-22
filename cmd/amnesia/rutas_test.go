@@ -100,6 +100,7 @@ func TestMuxCompletoSinConflictos(t *testing.T) {
 	}{
 		{"GET", "/api/tableros", 200},
 		{"GET", "/api/actualizacion", 200},
+		{"GET", "/api/diagnostico", 200},
 		// Pestaña PR: tarjeta e hilo inexistentes son 404; sin gh, nunca 500.
 		{"GET", "/api/tableros/nada/tarjetas/X-1/prs", 404},
 		{"GET", "/api/workspaces/nada/hilos/H1/prs", 404},

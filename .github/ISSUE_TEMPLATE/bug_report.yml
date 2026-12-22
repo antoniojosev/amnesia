@@ -32,6 +32,12 @@ body:
       placeholder: v0.1.0
     validations:
       required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `amnesia doctor`
+      description: Available from v0.2.0. It checks the daemon, the service, the tools amnesia uses and the data folder.
+      render: text
   - type: dropdown
     id: os
     attributes:
