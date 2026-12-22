@@ -41,4 +41,22 @@ jobs:
       - name: Borrador de release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --title "amnesia $GITHUB_REF_NAME" --generate-notes
+        run: |
+          # Notas: la sección de esta versión en CHANGELOG.md (obligatoria) y cómo actualizar.
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" 'index($0, "## [" v "]") == 1 {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notas.md
+          if ! grep -q '[^[:space:]]' notas.md; then
+            echo "CHANGELOG.md no tiene la sección [$v]"; exit 1
+          fi
+          anterior="$(git describe --tags --abbrev=0 "$GITHUB_REF_NAME^" 2>/dev/null || true)"
+          {
+            echo
+            echo '---'
+            echo
+            echo 'Update with `amnesia update` (available from v0.2.0), or download the file for your system below and replace your binary.'
+            if [ -n "$anterior" ]; then
+              echo
+              echo "**Full changelog:** https://github.com/$GITHUB_REPOSITORY/compare/$anterior...$GITHUB_REF_NAME"
+            fi
+          } >> notas.md
+          gh release create "$GITHUB_REF_NAME" dist/* --draft --verify-tag --title "amnesia $GITHUB_REF_NAME" --notes-file notas.md

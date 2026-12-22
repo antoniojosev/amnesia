@@ -120,7 +120,12 @@ in the interface’s inbox (marked when it’s a security update). That request 
 makes on its own; it carries no data about you. Turn it off with `updates.check: false` in
 `config.yaml` or in Configuración.
 
-To update, replace the binary and restart the daemon
+To update, run `amnesia update` (from v0.2.0 on). It downloads the latest release for your system,
+checks it against `SHA256SUMS`, makes sure it runs, replaces the binary and restarts the daemon —
+which cuts live terminals, so it asks first. `amnesia update --check` only tells you whether there is
+a new version; `--version v0.2.0` installs a specific one.
+
+You can also do it by hand: replace the binary and restart the daemon
 (`systemctl --user restart amnesia`). Settings that only apply on restart offer a
 **Reiniciar ahora** button in Configuración.
 

@@ -14,6 +14,11 @@ breaking changes; they are always listed under **Changed**.
   `~/.amnesia/actualizacion.json`, so restarts don’t ask again. Turn it off with
   `updates.check: false`. Builds without a release version (`dev`, a git hash) never check.
   New route `GET /api/actualizacion`.
+- **`amnesia update`.** Downloads the latest release (or `--version vX.Y.Z`) for this system, verifies
+  it against `SHA256SUMS`, runs it to check it starts and reports that version, replaces the binary
+  atomically and restarts the daemon, then waits until it is back on the new version. It asks before
+  restarting (live terminals are cut); `--yes` skips the question and `--check` only reports.
+- Release notes now come from this changelog and say how to update.
 
 ## [0.1.1] - 2026-12-21
 

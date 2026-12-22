@@ -124,6 +124,7 @@ func raiz() *cobra.Command {
 	cmd.AddCommand(comandosHosts(&home)...)
 	cmd.AddCommand(comandosAcceso(&home)...)
 	cmd.AddCommand(comandosWS(&home)...)
+	cmd.AddCommand(comandoActualizar(&home))
 
 	setup := &cobra.Command{Use: "setup", Short: "Utilidades de instalación"}
 	setup.AddCommand(comandoServicio(&home), comandoSetupRepo(&home))

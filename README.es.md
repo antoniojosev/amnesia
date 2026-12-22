@@ -120,7 +120,12 @@ lo avisa en la Bandeja de la interfaz (indicando si es de seguridad). Es la úni
 hace por su cuenta y no lleva datos tuyos. Se apaga con `updates.check: false` en `config.yaml` o en
 Configuración.
 
-Para actualizar, reemplaza el binario y reinicia el daemon
+Para actualizar, ejecuta `amnesia update` (desde la v0.2.0). Baja la última versión para tu sistema,
+la comprueba contra `SHA256SUMS`, verifica que arranca, reemplaza el binario y reinicia el daemon
+(eso corta las terminales vivas, así que pregunta antes). `amnesia update --check` solo dice si hay
+una versión nueva; `--version v0.2.0` instala una concreta.
+
+También se puede a mano: reemplaza el binario y reinicia el daemon
 (`systemctl --user restart amnesia`). Los ajustes que solo se aplican al reiniciar ofrecen el botón
 **Reiniciar ahora** en Configuración.
 
