@@ -1,0 +1,51 @@
+{
+  "fecha": "2026-12-22",
+  "estrellas": 0,
+  "releases": [
+    {
+      "archivos": [
+        {
+          "descargas": 13,
+          "nombre": "amnesia-linux-amd64.tar.gz"
+        },
+        {
+          "descargas": 1,
+          "nombre": "amnesia-linux-arm64.tar.gz"
+        },
+        {
+          "descargas": 1,
+          "nombre": "amnesia-windows-amd64.exe"
+        },
+        {
+          "descargas": 11,
+          "nombre": "SHA256SUMS"
+        }
+      ],
+      "publicada": "2026-12-21T20:56:21Z",
+      "tag": "v0.1.1"
+    },
+    {
+      "archivos": [
+        {
+          "descargas": 4,
+          "nombre": "amnesia-linux-amd64.tar.gz"
+        },
+        {
+          "descargas": 1,
+          "nombre": "amnesia-linux-arm64.tar.gz"
+        },
+        {
+          "descargas": 1,
+          "nombre": "amnesia-windows-amd64.exe"
+        },
+        {
+          "descargas": 3,
+          "nombre": "SHA256SUMS"
+        }
+      ],
+      "publicada": "2026-12-21T14:36:53Z",
+      "tag": "v0.1.0"
+    }
+  ],
+  "trafico": null
+}
