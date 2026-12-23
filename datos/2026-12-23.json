@@ -1,0 +1,259 @@
+{
+  "fecha": "2026-12-23",
+  "estrellas": 0,
+  "releases": [
+    {
+      "archivos": [
+        {
+          "descargas": 6,
+          "nombre": "amnesia-linux-amd64.tar.gz"
+        },
+        {
+          "descargas": 3,
+          "nombre": "amnesia-linux-arm64.tar.gz"
+        },
+        {
+          "descargas": 3,
+          "nombre": "amnesia-windows-amd64.exe"
+        },
+        {
+          "descargas": 5,
+          "nombre": "SHA256SUMS"
+        }
+      ],
+      "publicada": "2026-12-22T13:41:10Z",
+      "tag": "v0.2.0"
+    },
+    {
+      "archivos": [
+        {
+          "descargas": 18,
+          "nombre": "amnesia-linux-amd64.tar.gz"
+        },
+        {
+          "descargas": 1,
+          "nombre": "amnesia-linux-arm64.tar.gz"
+        },
+        {
+          "descargas": 1,
+          "nombre": "amnesia-windows-amd64.exe"
+        },
+        {
+          "descargas": 14,
+          "nombre": "SHA256SUMS"
+        }
+      ],
+      "publicada": "2026-12-21T20:56:21Z",
+      "tag": "v0.1.1"
+    },
+    {
+      "archivos": [
+        {
+          "descargas": 4,
+          "nombre": "amnesia-linux-amd64.tar.gz"
+        },
+        {
+          "descargas": 1,
+          "nombre": "amnesia-linux-arm64.tar.gz"
+        },
+        {
+          "descargas": 1,
+          "nombre": "amnesia-windows-amd64.exe"
+        },
+        {
+          "descargas": 3,
+          "nombre": "SHA256SUMS"
+        }
+      ],
+      "publicada": "2026-12-21T14:36:53Z",
+      "tag": "v0.1.0"
+    }
+  ],
+  "trafico": {
+    "vistas": {
+      "count": 8,
+      "uniques": 3,
+      "views": [
+        {
+          "timestamp": "2026-12-09T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-10T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-11T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-12T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-13T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-14T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-15T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-16T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-17T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-18T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-19T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-20T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-21T00:00:00Z",
+          "count": 5,
+          "uniques": 1
+        },
+        {
+          "timestamp": "2026-12-22T00:00:00Z",
+          "count": 3,
+          "uniques": 3
+        }
+      ]
+    },
+    "clones": {
+      "count": 189,
+      "uniques": 56,
+      "clones": [
+        {
+          "timestamp": "2026-12-09T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-10T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-11T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-12T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-13T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-14T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-15T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-16T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-17T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-18T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-19T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-20T00:00:00Z",
+          "count": 0,
+          "uniques": 0
+        },
+        {
+          "timestamp": "2026-12-21T00:00:00Z",
+          "count": 99,
+          "uniques": 30
+        },
+        {
+          "timestamp": "2026-12-22T00:00:00Z",
+          "count": 90,
+          "uniques": 28
+        }
+      ]
+    },
+    "origenes": [
+      {
+        "referrer": "cla-assistant.io",
+        "count": 2,
+        "uniques": 1
+      }
+    ],
+    "paginas": [
+      {
+        "path": "/antoniojosev/amnesia",
+        "title": "Overview",
+        "count": 3,
+        "uniques": 1
+      },
+      {
+        "path": "/antoniojosev/amnesia/blob/main/CLA.md",
+        "title": "/blob/main/CLA.md",
+        "count": 2,
+        "uniques": 1
+      },
+      {
+        "path": "/antoniojosev/amnesia/issues/17",
+        "title": "/issues/17",
+        "count": 1,
+        "uniques": 1
+      },
+      {
+        "path": "/antoniojosev/amnesia/releases/tag/v0.1.0",
+        "title": "/releases/tag/v0.1.0",
+        "count": 1,
+        "uniques": 1
+      }
+    ]
+  }
+}
