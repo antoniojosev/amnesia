@@ -29,7 +29,7 @@ func TestAyudantePreguntaApp(t *testing.T) {
 		os.Exit(0)
 	}
 	defer tty.Close()
-	tope := 1500 * time.Millisecond
+	tope := 2 * time.Second // termina en cuanto llega la respuesta; holgado para un CI cargado
 	if os.Getenv("AMNESIA_HELPER_SHORT") != "" {
 		tope = 400 * time.Millisecond
 	}
@@ -62,8 +62,27 @@ func nuevoMundoPregunta(t *testing.T) *mundoPregunta {
 
 // pregunta corre el ayudante, con el nombre de proceso dado, en la shell de la terminal id
 // (la crea la primera vez: una terminal que sigue viva entre preguntas, como la de una
-// persona) y devuelve la respuesta que recibió, o nil si nadie contestó.
+// persona) y devuelve la respuesta que recibió, o nil si nadie contestó. Espera poco: es
+// para cuando no debe haber respuesta. Si debe llegar, preguntaConRespuesta.
 func (m *mundoPregunta) pregunta(t *testing.T, nombre, id string, args ...string) *sensor.ContextoPregunta {
+	t.Helper()
+	return m.preguntar(t, "AMNESIA_HELPER_SHORT=1 ", nombre, id, args...)
+}
+
+// preguntaConRespuesta pregunta cuando la respuesta debe llegar. Repite hasta tres veces: con
+// el equipo muy cargado el daemon descarta, a propósito, una respuesta que ya llega tarde
+// (vigenciaPregunta en internal/pty).
+func (m *mundoPregunta) preguntaConRespuesta(t *testing.T, nombre, id string, args ...string) *sensor.ContextoPregunta {
+	t.Helper()
+	for i := 0; i < 3; i++ {
+		if ctx := m.preguntar(t, "", nombre, id, args...); ctx != nil {
+			return ctx
+		}
+	}
+	return nil
+}
+
+func (m *mundoPregunta) preguntar(t *testing.T, entorno, nombre, id string, args ...string) *sensor.ContextoPregunta {
 	t.Helper()
 	enlace := filepath.Join(t.TempDir(), nombre)
 	if err := os.Symlink(os.Args[0], enlace); err != nil {
@@ -74,7 +93,7 @@ func (m *mundoPregunta) pregunta(t *testing.T, nombre, id string, args ...string
 		var err error
 		term, err = m.e.tr.Terminales.Crear(pty.Opciones{
 			ID: id, Workspace: "personal", Persona: "ana", Cmd: []string{"bash", "--norc", "--noprofile"},
-			Dir: filepath.Join(m.e.repo, "web"), Env: append(filtrarEntorno(), "AMNESIA_HELPER=pregunta", "AMNESIA_HELPER_SHORT=1"),
+			Dir: filepath.Join(m.e.repo, "web"), Env: append(filtrarEntorno(), "AMNESIA_HELPER=pregunta"),
 		})
 		if err != nil {
 			t.Fatal(err)
@@ -90,7 +109,7 @@ func (m *mundoPregunta) pregunta(t *testing.T, nombre, id string, args ...string
 	time.Sleep(40 * time.Millisecond) // más que el tope del sensor entre dos preguntas
 	m.n++
 	fin := fmt.Sprintf("FIN-%d", 1000+m.n)
-	cmd := fmt.Sprintf("'%s' -test.run='^TestAyudantePreguntaApp$' %s; echo FIN-$((1000+%d))\n", enlace, strings.Join(args, " "), m.n)
+	cmd := fmt.Sprintf("%s'%s' -test.run='^TestAyudantePreguntaApp$' %s; echo FIN-$((1000+%d))\n", entorno, enlace, strings.Join(args, " "), m.n)
 	if err := term.Escribir([]byte(cmd)); err != nil {
 		t.Fatal(err)
 	}
@@ -140,7 +159,7 @@ func (m *mundoPregunta) pendientesContexto() []Permiso {
 // agente abierto a mano, la dirección del MCP y el alcance completo.
 func TestLaTerminalLocalResponde(t *testing.T) {
 	m := nuevoMundoPregunta(t)
-	ctx := m.pregunta(t, "ayudante", "t-local")
+	ctx := m.preguntaConRespuesta(t, "ayudante", "t-local")
 	if ctx == nil {
 		t.Fatal("la terminal local no respondió")
 	}
@@ -178,7 +197,7 @@ func TestConSshLaPrimeraPreguntaEsperaLaConfirmacionYTrasSiempreResponde(t *test
 	if err != nil || !regla {
 		t.Fatalf("decidir: regla=%v err=%v", regla, err)
 	}
-	ctx := m.pregunta(t, "ssh", "t-ssh-2", "root@qa-server", "-p", "2222") // otra terminal, mismo host
+	ctx := m.preguntaConRespuesta(t, "ssh", "t-ssh-2", "root@qa-server", "-p", "2222") // otra terminal, mismo host
 	if ctx == nil {
 		t.Fatal("tras «siempre» debía responder")
 	}
@@ -217,7 +236,7 @@ func TestAprobarVaUnaVezYRechazarNoInsiste(t *testing.T) {
 	if regla, err := m.p.Decidir(pend[0].ID, DecisionAprobar); err != nil || regla {
 		t.Fatalf("aprobar: regla=%v err=%v", regla, err)
 	}
-	if ctx := m.pregunta(t, "docker", "t-d", "exec", "-it", "web-1", "sh"); ctx == nil || ctx.Permiso != sensor.AlcanceMinimo {
+	if ctx := m.preguntaConRespuesta(t, "docker", "t-d", "exec", "-it", "web-1", "sh"); ctx == nil || ctx.Permiso != sensor.AlcanceMinimo {
 		t.Fatalf("tras aprobar debía responder: %+v", ctx)
 	}
 	// Se consumió: la siguiente vuelve a pedir confirmación.
