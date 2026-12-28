@@ -156,11 +156,7 @@ func ArmarHoja(d DatosRelevo) string {
 		if strings.TrimSpace(x.Que) == "" {
 			continue
 		}
-		p := strings.TrimSpace(x.Que)
-		if por := strings.TrimSpace(x.PorQue); por != "" {
-			p += ". Por qué: " + por
-		}
-		decisiones = append(decisiones, p)
+		decisiones = append(decisiones, domain.ConPorque(x.Que, x.PorQue))
 	}
 	seccion(SeccionesHoja[2], decisiones, topeDecisiones, "ninguna registrada")
 	seccion(SeccionesHoja[3], d.Pendiente, topePendiente, "nada pendiente anotado")

@@ -64,7 +64,7 @@ func ContextoTarjeta(t domain.Tarjeta, tab domain.Tablero, limite int) string {
 	if len(t.Decisiones) > 0 {
 		decisiones.WriteString("\n## Decisiones tomadas\n")
 		for _, d := range ultimas(t.Decisiones, 8) {
-			fmt.Fprintf(&decisiones, "- %s. Por qué: %s\n", d.Que, d.PorQue)
+			fmt.Fprintf(&decisiones, "- %s\n", domain.ConPorque(d.Que, d.PorQue))
 		}
 	}
 	if len(t.Problemas) > 0 {

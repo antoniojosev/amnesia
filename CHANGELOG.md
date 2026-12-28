@@ -7,6 +7,11 @@ breaking changes; they are always listed under **Changed**.
 
 ## [Unreleased]
 
+### Fixed
+
+- The handoff sheet, the context the agent receives and the workspace memory no longer write two
+  periods between a decision and its reason (“… same direction.. Por qué: …”).
+
 ## [0.2.0] - 2026-12-22
 
 Install and update in one step, a new-version notice and `amnesia doctor`.

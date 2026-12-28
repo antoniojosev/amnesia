@@ -307,11 +307,7 @@ func (s *Servicio) elementosDecisiones(ctx context.Context, mem *memstore.Store,
 	}
 	out := make([]elemento, 0, len(obs))
 	for _, o := range obs {
-		linea := o.Titulo
-		if o.Texto != "" {
-			linea += ". Por qué: " + o.Texto
-		}
-		out = append(out, elemento{texto: conTema(o.Tema, linea), obs: o.ID})
+		out = append(out, elemento{texto: conTema(o.Tema, domain.ConPorque(o.Titulo, o.Texto)), obs: o.ID})
 	}
 	return out, nil
 }
