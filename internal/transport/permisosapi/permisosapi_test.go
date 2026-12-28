@@ -117,6 +117,13 @@ func (d *daemon) pestana() (<-chan permisosapi.MensajeEstado, func()) {
 	}()
 	cerrar := func() { cancelar(); conn.CloseNow() }
 	d.t.Cleanup(cerrar)
+	// El saludo del WebSocket termina antes de que el daemon cuente la pestaña: un pedido que
+	// llegue en medio no espera a nadie.
+	for limite := time.Now().Add(5 * time.Second); !d.p.HayUI(); time.Sleep(time.Millisecond) {
+		if time.Now().After(limite) {
+			d.t.Fatal("el daemon no contó la pestaña")
+		}
+	}
 	return msgs, cerrar
 }
 
