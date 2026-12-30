@@ -1,7 +1,7 @@
 #!/bin/sh
 # Instala o actualiza amnesia en Linux (x86_64 o arm64), sin root:
 #
-#   curl -fsSL https://raw.githubusercontent.com/antoniojosev/amnesia/main/install.sh | sh
+#   curl -fsSL https://useamnesia.dev/install.sh | sh
 #
 # Baja la release, comprueba su suma contra SHA256SUMS y que el binario arranca, lo deja en
 # ~/.local/bin y, con systemd, activa (o reinicia) el servicio de usuario. Volver a ejecutarlo

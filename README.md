@@ -62,7 +62,7 @@ amnesia server; each agent talks to its provider with your own account.
 One line, no root:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/antoniojosev/amnesia/main/install.sh | sh
+curl -fsSL https://useamnesia.dev/install.sh | sh
 ```
 
 It downloads the latest release for your architecture, verifies it against `SHA256SUMS`, installs

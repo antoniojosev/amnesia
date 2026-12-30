@@ -7,6 +7,11 @@ breaking changes; they are always listed under **Changed**.
 
 ## [Unreleased]
 
+### Changed
+
+- Shorter install command: `curl -fsSL https://useamnesia.dev/install.sh | sh`. It redirects to the same
+  script on GitHub; the previous command keeps working.
+
 ### Fixed
 
 - The handoff sheet, the context the agent receives and the workspace memory no longer write two

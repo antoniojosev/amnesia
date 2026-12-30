@@ -61,7 +61,7 @@ cada agente habla con su proveedor con tu propia cuenta.
 Una línea, sin root:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/antoniojosev/amnesia/main/install.sh | sh
+curl -fsSL https://useamnesia.dev/install.sh | sh
 ```
 
 Baja la última versión para tu arquitectura, la comprueba contra `SHA256SUMS`, la instala en
